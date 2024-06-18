@@ -13,5 +13,5 @@ It is recommended to create a Madster Key (MEK) with your initials at the front,
 Secrets can be created for various database and middleware products.  Follow the same strategy as above, prepending your initials.  The secret should reflect what it is.  Example: `AG-WLS-PWD` or `AG-DATABASE-SYS`.
 
 ### Examples (Needed for SQL Worksheet and DB Management)
-![Vault Sys](../images/Vault-Database-SysPassword.png)
-![DBM Vault](../images/Vault-Database-DbsnmpPassword.png)
+![Vault Sys](/cloud-engineers/images/Vault-Database-SysPassword.png)
+![DBM Vault](/cloud-engineers/images/Vault-Database-DbsnmpPassword.png)
