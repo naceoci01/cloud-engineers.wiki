@@ -2,8 +2,10 @@ We've created a shared instance of Visual Builder Studio for all engineers to sh
 
 ## Accessing the Instances
 
-* Ashburn - OCID `ocid1.vbsinstance.oc1.iad.amaaaaaaytsgwayaqhwjbaxpgpct4h525go3ed5u2zzk26b3v6jvaus2nbza` - [Link](https://vbstudio-integration01-orasenatdpltintegration01-iad.developer.ocp.oraclecloud.com/vbstudio-integration01-orasenatdpltintegration01-iad/)
-* Phoenix - OCID `ocid1.vbsinstance.oc1.phx.amaaaaaaytsgwayahgso25bhye3zcnywnkltjjjdxu5jar337ceg5qogmijq` - [Link](https://vbstudio-integration01-phx-orasenatdpltintegration01.developer.ocp.oraclecloud.com/vbstudio-integration01-phx-orasenatdpltintegration01/)
+* Ashburn - OCID `ocid1.vbsinstance.oc1.iad.amaaaaaaytsgwayaqhwjbaxpgpct4h525go3ed5u2zzk26b3v6jvaus2nbza`
+** [Link to Console](https://vbstudio-integration01-orasenatdpltintegration01-iad.developer.ocp.oraclecloud.com/vbstudio-integration01-orasenatdpltintegration01-iad/)
+* Phoenix - OCID `ocid1.vbsinstance.oc1.phx.amaaaaaaytsgwayahgso25bhye3zcnywnkltjjjdxu5jar337ceg5qogmijq`
+** [Link to Console](https://vbstudio-integration01-phx-orasenatdpltintegration01.developer.ocp.oraclecloud.com/vbstudio-integration01-phx-orasenatdpltintegration01/)
 ## Administrators
 
 Contact the slack channel and @ Ashritha Malli or Akshay Saxena
