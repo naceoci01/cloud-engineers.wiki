@@ -1,0 +1,21 @@
+# OSMH Overview
+
+We have enabled the new (2024) OS Management Hub for use with instances.  More details on the [OSMH service](https://docs.oracle.com/en-us/iaas/osmh/doc/home.htm)
+
+Please follow the basic troubleshooting AFTER attempting to set up on our tenancy.  We should not need to make changes to the OCI Policies on our tenancy, so please see below for the *Dynamic Group* step.
+
+## Enablement Steps
+
+1) In order to set it up, you must first disable OSMS from the Oracle Cloud Agent if enabled.  To do this, go into the running Instance and Oracle Cloud Agent page, then disable the OSMS Plugin.
+
+2) Edit the Dynamic Group and add a matching rule for your compartment.  This will allow instances in your compartment to function with OSMH.  For example, 
+`any { instance.compartment.id = 'ocid1.compartment.oc1..aaaaaaaavvl3kdmymc6utwulzejg3fbwrni2gs4h2rpdg44rtpau2jbwm2ja' }`
+
+3) Once the rule is in place, use the instance's Oracle Cloud Agent page to enable OSMH Plugin.  
+** We have created a Profile for OL8 x86_64 in the (root) compartment.  Please use this one instead of creating your own.
+
+4) Restart the instance and ensure that you wait a few minutes for the plugin to work. 
+
+## Usage
+
+Refer to the product documentation.
