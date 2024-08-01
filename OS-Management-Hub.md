@@ -39,3 +39,9 @@ Refer to the product documentation for specifics.
 Once enabled, create update jobs as shown below:
 ![Create Job](images/OSMH-CreateUpdateJob1.png)
 ![Create Job](images/OSMH-CreateUpdateJob2.png)
+
+# Troubleshooting
+
+As per the docs, refer to the following:
+
+[File Locations](https://docs.oracle.com/en-us/iaas/osmh/doc/troubleshoot-log-files.htm#locate-log-files)
