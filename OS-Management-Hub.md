@@ -6,10 +6,12 @@ Please follow the basic troubleshooting AFTER attempting to set up on our tenanc
 
 ## Enablement Steps
 
-1) In order to set it up, you must first disable OSMS from the Oracle Cloud Agent if enabled.  To do this, go into the running Instance and Oracle Cloud Agent page, then disable the OSMS Plugin.
-
-2) Edit the Dynamic Group and add a matching rule for your compartment.  This will allow instances in your compartment to function with OSMH.  For example, 
+1) Edit the Dynamic Group and add a matching rule for your compartment.  This will allow instances in your compartment to function with OSMH.  For example, 
 `any { instance.compartment.id = 'ocid1.compartment.oc1..aaaaaaaavvl3kdmymc6utwulzejg3fbwrni2gs4h2rpdg44rtpau2jbwm2ja' }`
+
+![Dynamic Groups](images/OSMH-DynamicGroup.png)
+
+2) In order to set it up, you must first disable OSMS from the Oracle Cloud Agent if enabled.  To do this, go into the running Instance and Oracle Cloud Agent page, then disable the OSMS Plugin.
 
 3) Once the rule is in place, use the instance's Oracle Cloud Agent page to enable OSMH Plugin.  
 ** We have created a Profile for OL8 x86_64 in the (root) compartment.  Please use this one instead of creating your own.
