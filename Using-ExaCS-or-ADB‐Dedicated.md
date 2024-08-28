@@ -59,7 +59,7 @@ These are the Client Subnet ranges are for the ExaCS VCN, where all databases ar
 ### Determining your VCN CIDR
 
 For a CURRENT list of in-use CIDR blocks, please see this link:
-[CIDR Blocks](resources/drg_attachments_latest.md)
+[CIDR Blocks](https://github.com/integration01/cloud-engineers/blob/main/resources/drg_attachments_latest.md)
 
 Using this list, please determine an unused X and Y to make a VCN.  The pattern could look like this:
 * 10.X.Y.0/24 (Ashburn) 
