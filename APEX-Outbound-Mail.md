@@ -72,6 +72,6 @@ You can also look under Email Delivery in OCI Console and see if your message wa
 
 ## Success
 
-Email comes after a coule minutes:
+Check your email (and junk mail) after a couple minutes:
 
 ![Email Success](images/APEX-EmailSuccess.png)
