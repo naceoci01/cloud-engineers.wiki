@@ -1,15 +1,19 @@
 These services both exist in the tenancy as a way for us to utilize dedicated resources and save on costs of using serverless Autonomous and DBaaS.  We have set these services up in such a way that engineers can use them.
 
-All Infrastructure and VM Clusters exist in Ashburn and Phoenix only, in the compartment called `(root) / cloud-engineering-shared / ExaCS `.  The VCN that all shared clusters utilizes is attached to a Dynamic Routing Gateway, and this document will describe how to connect to this DRG from any other VCN in the region.
+All Infrastructure and VM Clusters exist in Phoenix only, in the compartment called `(root) / cloud-engineering-shared / ExaCS `.  The VCN that all shared clusters utilizes is attached to a Dynamic Routing Gateway, and this document will describe how to connect to this DRG from any other VCN in the region.
 
 For patching details, see [Patching and DB Homes](#exacs-patching-and-database-homes).
 
 # Diagram of Compartment, VCN, Infra, Clusters, Connections
 
+TBD
+
 ![Diagram](images/ExaCS-ADB-Integration01-Nov%202023.png)
 
 # Creation of ExaCS Database
 Create an ExaCS DB within one of the existing ExaCS VM Clusters.  We recommend using your initials as part of the database name.  Also note the SCAN name and IP addresses for the chosen DB Cluster.  The database will be created without Data Guard, which you can do in the next step.
+
+TBD
 ![VM Cluster](images/ExaCS-VM-Cluster.png)
 ![DB Create](images/ExaCS-New-DB.png)
 
@@ -37,7 +41,7 @@ When choosing the Autonomous Container Databse, note the check box for Data Guar
 
 ## ADB Free Option
 
-Per the [announcement](https://blogs.oracle.com/database/post/introducing-autonomous-database-for-developers) of Free ADB-D instances, this can be set up as an option.  Simply select the ACD without Data Guard.
+Per the [announcement](https://blogs.oracle.com/database/post/introducing-autonomous-database-for-developers) of Free ADB-D instances, this can be set up as an option.  Simply select an ACD without Data Guard.
 
 ![ADB-Free](images/ADB-Free-Developers.png)
 
