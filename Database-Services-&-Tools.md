@@ -5,6 +5,7 @@ This page covers the following:
 - [Using SQL Worksheet](#sql-worksheet)
 - [Using Database Management](#database-management)
 - [Using OCI Database Safe](#data-safe)
+- [Using Autonomous Resource Principals](#resource-principals)
 
 All of these tools and services are available in our tenancy, but should be used with caution.  There are limits we must respect, so please follow the rules here and remember to terminate resources that are not needed.
 
@@ -82,3 +83,30 @@ If you can enabled full management and ran the DBSNMP grants above, you will see
 # Data Safe
 
 Databases we create can be set up with Data Safe.  This only holds true in our tenancy for databases created within the ExaCS compartment and network, because we only have a Data Safe Private Endpoint within the ExaCS VCNs.  *You cannot create a Data Safe Private Endpoint in your own compartment*. In order to set up and register Data Safe, you must follow the pre-requisite instructions for [account creation](https://docs.oracle.com/en/cloud/paas/data-safe/admds/create-oracle-data-safe-service-account-your-target-database.html#GUID-EBD09323-3F7B-4AE7-A51C-4AEB4C64A4BA) prior to registration.  You also will need to store the password that is created for the DataSafe account in the shared vault prior to registration.
+
+# Resource Principals
+
+The tenancy is already configured for [resource principals for ADB](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/resource-principal.html).  There is an existing Dynamic Group in `cloud-engineering-domain` called `all-adb-instance`.  This group has permission for all Object Storage within the `cloud-engineering` compartment tree.  To use Resource Principals, run the following queries:
+```sql
+EXEC DBMS_CLOUD_ADMIN.ENABLE_RESOURCE_PRINCIPAL();
+
+SELECT owner, credential_name FROM dba_credentials 
+        WHERE credential_name = 'OCI$RESOURCE_PRINCIPAL' AND owner = 'ADMIN'; 
+
+CREATE TABLE CHANNELS
+   (channel_id CHAR(1),
+    channel_desc VARCHAR2(20),
+    channel_class VARCHAR2(20)
+   );
+/
+
+BEGIN
+ DBMS_CLOUD.COPY_DATA(
+    table_name =>'CHANNELS',
+    credential_name =>'OCI$RESOURCE_PRINCIPAL',
+    file_uri_list =>'https://axxduehrw7lz.objectstorage.us-phoenix-1.oci.customer-oci.com/n/axxduehrw7lz/b/ag-bucket/o/channels.txt',
+    format => json_object('delimiter' value ',')
+ );
+END;
+/
+```
