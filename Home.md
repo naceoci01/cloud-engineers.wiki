@@ -47,13 +47,19 @@ We will publish a list of connected DRG CIDR blocks, so chooses an appropriate X
 
 More details TBD
 
-## Services Available
+## Engineer Services Available
 
-Generally, this tenancy supports many of the core OCI services within engineer compartments, but feel free to ask on the channel if there are questions.  Please create resources only in your compartment.
-
-** We do not support creating GenAI clusters, as they are in high demand, and not allocated to our tenancy.
-
+Generally, this tenancy supports many of the core OCI services within engineer compartments, but feel free to ask on the channel if there are questions.  Please create resources only in your compartment.  All Engineer resources are located under the cloud-engineering compartment.
+ 
+- IAM
+  - Dynamic Groups
+  - Policies
+  - API Keys / CLI / Rest / Python API
 - VMs (Standard)
+  - Run Commands
+  - Cloud Agent
+  - OS Management Hub
+  - Stack Monitoring
 - Virtual Cloud Networks
 - Object Storage
 - Block Storage 
@@ -62,9 +68,9 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 - Events / Metrics / Alarms
 - Email Delivery
 - Logging Analytics
-- OS Management
 
-More documentation is TBD
+** We do not support creating GenAI clusters, as they are in high demand, and not allocated to our tenancy.
+
 
 ## Shared Services
 

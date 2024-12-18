@@ -6,10 +6,7 @@ Please follow the basic troubleshooting AFTER attempting to set up on our tenanc
 
 ## Required Enablement Steps
 
-Edit the Dynamic Group and add a matching rule for your compartment.  This will allow instances in your compartment to function with OSMH.  For example, 
-`any { instance.compartment.id = 'ocid1.compartment.oc1..aaaaaaaavvl3kdmymc6utwulzejg3fbwrni2gs4h2rpdg44rtpau2jbwm2ja' }`
-
-![Dynamic Groups](images/OSMH-DynamicGroup.png)
+The OSMH service and profiles exist already, as does a Dynamic Group matching all instances.  This means that the typical setup involving compartment-specific Dynamic Groups is not necessary.  Simply enable an OL8 or OL9 or Windows instance for OS Management Hub, and select the matching profile from the (root) compartment.
 
 ## Existing Instances
 

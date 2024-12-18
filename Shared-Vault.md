@@ -1,8 +1,8 @@
 # Shared OCI Vault
 
-All engineers can use shared Vaults within the `cloud-engineering-vault` compartment.  We have these for both Ashburn and Phoenix. This prevents everyone from needing to maintain their own vault.  All services requiring vault access should be enabled and working with keys from the vault.
+All engineers can use the shared Vaults within the `cloud-engineering-shared` compartment.  This vault. This prevents everyone from needing to maintain their own vault.  All services requiring vault access should be enabled and working with keys from the vault.
 
-*DO NOT attempt to create a Virtual Private Vault, as these have a high additional cost.*
+*DO NOT attempt to create a Virtual Private Vault, as these are restricted.*
 
 ## Using the Vault
 Simply navigate to Vaults and change compartment to `cloud-engineering-vault`.  Depending on region, select the vault to use.  Create Keys and secrets here.  Within any resource requiring a vault, you have access to these keys. Simply select the correct compartment and secret when requiring a key.  For example, when standing up a resource stack, you might need to change the compartment to find your key. 
