@@ -16,7 +16,7 @@ Once the rule is in place, use the instance's Oracle Cloud Agent page to enable 
 
 ** We have created a Profile for OL8/OL9 x86_64 in the (root) compartment.  Please use this one instead of creating your own profile.
 
-Once running (in a few minutes), you should see this.
+Once running (in a few minutes), you should see this. If you don't, the [OSMH docs](https://docs.oracle.com/en-us/iaas/osmh/doc/troubleshooting.htm) have troubleshooting information.
 ![Cloud Agent](images/OSMH-EnabledPlugin.png)
 
 
@@ -26,8 +26,8 @@ Once running (in a few minutes), you should see this.
 
 For new instances, use the advanced section at the very bottom of the compute instance creation screens to enable OSMH.  Select the profile in (root) for the OS desired.  Currently OL8 and OL9 are available for Linux and Windows 2019, 2022 are also there for Windows Instances.
 
-![New Instance](images/OSMH-Create-Compute.png)
-![New Instance](images/OSMH-Create-Compute-Profile.png)
+![New Instance](images/OSMH-Profile.png)
+![New Instance](images/OSMH-Agent.png)
 
 ## Usage
 
