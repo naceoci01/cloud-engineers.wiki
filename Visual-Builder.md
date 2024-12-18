@@ -2,10 +2,11 @@ We've created a shared instance of Visual Builder Studio for all engineers to sh
 
 ## Accessing the Instances
 
-* Ashburn - OCID `ocid1.vbsinstance.oc1.iad.amaaaaaaytsgwayaqhwjbaxpgpct4h525go3ed5u2zzk26b3v6jvaus2nbza`
-[Link to Console](https://vbstudio-integration01-orasenatdpltintegration01-iad.developer.ocp.oraclecloud.com/vbstudio-integration01-orasenatdpltintegration01-iad/)
-* Phoenix - OCID `ocid1.vbsinstance.oc1.phx.amaaaaaaytsgwayahgso25bhye3zcnywnkltjjjdxu5jar337ceg5qogmijq`
-[Link to Console](https://vbstudio-integration01-phx-orasenatdpltintegration01.developer.ocp.oraclecloud.com/vbstudio-integration01-phx-orasenatdpltintegration01/)
+* Ashburn - TBD
+* Phoenix - OCID `ocid1.vbsinstance.oc1.phx.amaaaaaabv6267iastr4myugjt7ga4jhvsnnvxpsp6pau26igxjrk2gwlw6a`
+[Link to Console](https://cloud-engineering-vbstudio-phx-naceoci01-phx.developer.ocp.oraclecloud.com/cloud-engineering-vbstudio-phx-naceoci01-phx/#?orgTab=projects)
+* Mumbai - TBD
+
 ## Administrators
 
-Contact the slack channel and @ Ashritha Malli or Akshay Saxena
+Contact the slack channel and @ Ashritha Malli or Akshay Saxena or Nolan Trouve
