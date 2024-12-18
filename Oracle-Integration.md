@@ -18,6 +18,12 @@ Name: opa-oic-cloud-engineering-shared-oic-1733963190663
 
 Links: [Designer](https://opaoiccloudengineeringsharedoic173396319066321-axxduehrw7lz-phx.process.oci.oraclecloud.com/process/designer) - [Runtime](https://opaoiccloudengineeringsharedoic173396319066321-axxduehrw7lz-phx.process.oci.oraclecloud.com/process/workspace)
 
+### Visual Builder
+
+Name: oic_vbcs_cloud-engineering-shared-oic
+
+Link: [VBCS from OIC](https://oic-vbcs-cloud-engineering-shared-oic-vb-axxduehrw7lz.builder.us-phoenix-1.ocp.oraclecloud.com/ic/builder/)
+
 ### File Services
 
 Enabled, TBD

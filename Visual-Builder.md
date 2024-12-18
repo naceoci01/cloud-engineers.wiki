@@ -1,6 +1,6 @@
 We've created a shared instance of Visual Builder Studio for all engineers to share.  This is based on the newer Gen2 model, which allows only 1 instance per region. 
 
-## Accessing the Instances
+## Accessing the VB Studio Instances
 
 * Ashburn - TBD
 * Phoenix - OCID `ocid1.vbsinstance.oc1.phx.amaaaaaabv6267iastr4myugjt7ga4jhvsnnvxpsp6pau26igxjrk2gwlw6a`
