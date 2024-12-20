@@ -3,6 +3,17 @@ These services both exist in the tenancy as a way for us to utilize dedicated re
 
 All Infrastructure and VM Clusters exist in Phoenix only, in the compartment called `(root) / cloud-engineering-shared / ExaCS `.  The VCN that all shared clusters utilizes is attached to a Dynamic Routing Gateway, and this document will describe how to connect to this DRG from any other VCN in the region.
 
+## Clusters and Versions
+
+All in compartment `cloud-engineering-shared / exacs`.  For ExaCS the administrators have created DB Homes and will update them from time to time.  If you require an additional home or temporary VM access, please post a note to the Slack Channel
+
+| Version | Region | Product | Cluster Name                                | SCAN Name                                           |
+| :------ | :----- | :------ | :------------------------------------------ | :-------------------------------------------------- |
+| 23ai    | PHX    | ExaCS   | cloud-engineering-ExaCS-PHX-AD1-VMC-01-23ai | exacs-phx1-5dhbj-scan.client.exacsvcn.oraclevcn.com |
+| 19c     | PHX    | ExaCS   | cloud-engineering-ExaCS-PHX-AD1-VMC-02-19c  | exacs-phx2-nlqwo-scan.client.exacsvcn.oraclevcn.com |
+| 23ai    | PHX    | ADB-D   | cloud-engineering-ADBD-PHX-AD1-23ai-04      | host-p5ssd-scan.client.exacsvcn.oraclevcn.com       |
+| 19c     | PHX    | ADB-D   | cloud-engineering-ADBD-PHX-AD1-03           | host-zrvck-scan.client.exacsvcn.oraclevcn.com       |
+
 ## Diagram of Compartment, VCN, Infra, Clusters, Connections
 
 TBD
@@ -82,9 +93,12 @@ SQL>
 ```
 
 # Creation of ExaCS Database
-Create an ExaCS DB within one of the existing ExaCS VM Clusters.  We recommend using your initials as part of the database name.  Also note the SCAN name and IP addresses for the chosen DB Cluster.  The database will be created without Data Guard, which you can do in the next step.
+Create an ExaCS DB within one of the existing ExaCS VM Clusters.  We recommend using your initials as part of the database name.  Also note the SCAN name and IP addresses for the chosen DB Cluster.  
 
-TBD
+## Use of Autonomous Recovery Service
+
+ARS is configured within the tenancy.  It can be enabled for ExaCS databases.  Please choose the Bronze policy to save on cost.
+
 
 # Creation of ADB Database
 
@@ -92,7 +106,7 @@ TBD
 
 ## Using Database Management
 
-DB Management is available for any database on ExaCS or ADB-D.  Please only use Full Management if needed. 
+DB Management is available for any database on ExaCS or ADB-D.  Please only use Full Management if needed.  We have created a Private Endpoint for DBM, so please do not try to create one yourself.
 
 
 ## ADB Free Option
