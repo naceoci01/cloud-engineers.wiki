@@ -1,16 +1,16 @@
 Welcome to the cloud-engineers wiki!
 
-## Onboarding and Login Tips
+# Onboarding and Login Tips
 The *NACEOCI01* tenancy is reserved for engineers in Vinay's org.  This is a lab environment, and is not for use with customer data.  To get access, [email](mailto:orasenatdpltintegration01_us@oracle.com) or [#integration01_tenancy_collaboration](https://sales-tech-div.slack.com/archives/C01SPKENK1C) the admins and we will create or activate your account.
 
 Your account will be based on SSO login, and require you to set up a second factor.  If this becomes broken for you, we can reset factors by contacting us on slack.
 
-# Onboarding SSO
+## Onboarding SSO
 The tenancy has an Identity Domain called `cloud-engineering-domain`, in which all users are enabled for login via SSO.  Upon first login, you will be in the correct group, called `cloud-engineering-domain-users`, which gives you limited permission within the tenancy.
 
 There is (currently) an hourly script that creates both compartments and quota policies for new users, so you must wait up to an hour for your compartment and quota policies to be created.
 
-## General Guidelines
+# General Guidelines
 The following general guidelines should be adhered to.  Please read over these prior to creating resources:
 
 1) BYOL Only - For any service offering a BYOL or license-included SKU, *NEVER* choose License-Included.  The functionality is the same, so chooe BYOL for the lower price.
@@ -25,11 +25,13 @@ The tenancy supports the following regions:
 - Phoenix - PHX (Home)
 - Ashburn - IAD
 - Mumbai - BOM
-- Chicago (GenAI)
+- Chicago (GenAI) - ORD
 
 ## Compartments to use
 
-Each engineer will use a compartment under `root / cloud-engineering`.  Put your resources there.  Each compartment will be granted a resource quota and will be limited in the types of resources to create.
+Each engineer will use a compartment under `root / cloud-engineering`.  Each compartment will be named as your email without @oracle.com.  Put your resources there.  Each compartment will be granted a resource quota and will be limited in the types of resources to create.
+
+Upon first SSO login, please wait until your compartment is created - do not attempt to create yourself.  
 
 ## IP CIDR Ranges
 
@@ -43,9 +45,12 @@ In order to allow Dynamic Routing Gateway and connections to ExaCS and between r
 
 ### Choosing a CIDR
 
-We will publish a list of connected DRG CIDR blocks, so chooses an appropriate X and Y value that is not taken already, and then attach to the DRG so that your CIDR is in the list.
+We will eventually publish a list of connected DRG CIDR blocks, so chooses an appropriate X and Y value that is not taken already, and then attach to the DRG so that your CIDR is in the list.
 
-More details TBD
+For now, to see the list of attached VCNs and choose a free /24 range, click this link:
+[DRG PHX](https://cloud.oracle.com/networking/drgs/ocid1.drg.oc1.phx.aaaaaaaauqqutjxczld3g675nu3hk4ojgwk2ke6cmrbtbo7unpzhmwxprgta/drg-route-table/ocid1.drgroutetable.oc1.phx.aaaaaaaa37z3navbozoorjig3v2xwfj5gyxeujy63xxkyvp5anriviokqltq?region=us-phoenix-1)
+
+And then click "Get all Route Rules" - scroll through and choose an appropriate X and Y that is not taken in order to create your VCN.
 
 ## Engineer Services Available
 
@@ -79,7 +84,8 @@ The following shared services exist.  We do this as some resources would be diff
 * ExaCS and Autonomous Dedicated - these are located ONLY in Phoenix in `root / cloud-engineering-shared / ExaCS`
 * Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`
 * Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`
-* Visual Builder Studio - Tenancy root PHX
+* Visual Builder Studio - Tenancy root PHX - see [Studio](./Visual-Builder.md)
+* Oracle Digital Assistant - TBD, compartment will be `cloud-engineering-shared / ODA`
 
 Where created, these will have policy access granted to engineers to operate within these resources in a limited manner.
 
