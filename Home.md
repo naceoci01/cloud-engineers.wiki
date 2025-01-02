@@ -19,29 +19,16 @@ The following general guidelines should be adhered to.  Please read over these p
 5) Nightly Shutdown - Most services will allow the tenancy admins to perform nightly shutdown using the Schedule tags that get applied.  Please respect these tags and do not change anything to 24/7 unless there is a reason.  If you come in and find your DB or VMs shut down after creating, simply start them back up.
 6) Regions - We are supporting multiple regions.  Please create your resources correctly (Names, IP CIDR) based on what is needed.  In order to use cross-region networking and in order to have shutdiwn tags work properly, this matters.
 
-## Regions
-
-The tenancy supports the following regions:
-- Phoenix - PHX (Home)
-- Ashburn - IAD
-- Mumbai - BOM
-- Chicago (GenAI) - ORD
-
-## Compartments to use
-
-Each engineer will use a compartment under `root / cloud-engineering`.  Each compartment will be named as your email without @oracle.com.  Put your resources there.  Each compartment will be granted a resource quota and will be limited in the types of resources to create.
-
-Upon first SSO login, please wait until your compartment is created - do not attempt to create yourself.  
-
-## IP CIDR Ranges
+## Regions and CIDR
 
 In order to allow Dynamic Routing Gateway and connections to ExaCS and between regions, we are asking that engineers use /24 for any VCN you create.  DO NOT use a /16 default size or default CIDR range for your VCN.  The following are required if you plan to conenct to the DRG:
 
-| Region            | VCN CIDR    |
-| :---------------- | :---------: |
-| Phoenix           | 11.X.Y.0/24 |
-| Ashburn           | 10.X.Y.0/24 |
-| Mumbai            | 12.X.Y.0/24 |
+| Region  | Code |     VCN CIDR      |
+| :------ | :--: | :---------------: |
+| Phoenix | PHX  |    11.X.Y.0/24    |
+| Ashburn | IAD  |    10.X.Y.0/24    |
+| Mumbai  | BOM  |    12.X.Y.0/24    |
+| Chicago | ORD  | (genai endpoints) |
 
 ### Choosing a CIDR
 
@@ -51,6 +38,13 @@ For now, to see the list of attached VCNs and choose a free /24 range, click thi
 [DRG PHX](https://cloud.oracle.com/networking/drgs/ocid1.drg.oc1.phx.aaaaaaaauqqutjxczld3g675nu3hk4ojgwk2ke6cmrbtbo7unpzhmwxprgta/drg-route-table/ocid1.drgroutetable.oc1.phx.aaaaaaaa37z3navbozoorjig3v2xwfj5gyxeujy63xxkyvp5anriviokqltq?region=us-phoenix-1)
 
 And then click "Get all Route Rules" - scroll through and choose an appropriate X and Y that is not taken in order to create your VCN.
+
+## Compartments to use
+
+Each engineer will use a compartment under `root / cloud-engineering`.  Each compartment will be named as your email without @oracle.com.  Put your resources there.  Each compartment will be granted a resource quota and will be limited in the types of resources to create.
+
+Upon first SSO login, please wait until your compartment is created - do not attempt to create yourself.  
+
 
 ## Engineer Services Available
 
