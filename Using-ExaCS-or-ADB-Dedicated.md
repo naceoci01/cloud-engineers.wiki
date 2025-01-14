@@ -11,12 +11,45 @@ All in compartment `cloud-engineering-shared / exacs`.  For ExaCS the administra
 | :------ | :----- | :------ | :------------------------------------------ | :-------------------------------------------------- |
 | 23ai    | PHX    | ExaCS   | cloud-engineering-ExaCS-PHX-AD1-VMC-01-23ai | exacs-phx1-5dhbj-scan.client.exacsvcn.oraclevcn.com |
 | 19c     | PHX    | ExaCS   | cloud-engineering-ExaCS-PHX-AD1-VMC-02-19c  | exacs-phx2-nlqwo-scan.client.exacsvcn.oraclevcn.com |
-| 23ai    | PHX    | ADB-D   | cloud-engineering-ADBD-PHX-AD1-23ai-04      | host-p5ssd-scan.client.exacsvcn.oraclevcn.com       |
-| 19c     | PHX    | ADB-D   | cloud-engineering-ADBD-PHX-AD1-03           | host-zrvck-scan.client.exacsvcn.oraclevcn.com       |
+| 23ai    | PHX    | ADB-D   | cloud-engineering-ADBD-PHX-AD1-23ai         | host-p5ssd-scan.client.exacsvcn.oraclevcn.com       |
+| 19c     | PHX    | ADB-D   | cloud-engineering-ADBD-PHX-AD1-19c          | host-zrvck-scan.client.exacsvcn.oraclevcn.com       |
 
 ## Diagram of Compartment, VCN, Infra, Clusters, Connections
 
 TBD
+
+## Using APEX or SQLDevWeb on ADB-Dedicated
+
+You can use APEX or SDW on and Autonomous Dedicated instance.  In order to do that, we need to go through a load balancer to get to the private addresses for the Autonomous VM Clusters.  This is set up for you already.  Use the following links to access the ORDS landing pages for each of the Autonomous VM Clusters, and then populate your DB Name and proceed.  You are also able to get the APEX or SDW URL into your clipboard, and paste in the hostname part from below.
+
+[ADB-Dedicated 19c - cloud-engineering-ADBD-PHX-AD1-19c](https://adb19c.oci-naceoci01.com/ords/_/landing)
+[ADB-Dedicated 23ai - cloud-engineering-ADBD-PHX-AD1-23ai](https://adb23ai.oci-naceoci01.com/ords/_/landing)
+
+### Screen Shots
+
+Load Balancer Landing Page:
+
+![ADBD LB Landing Page](images/ADBD-LoadBalancer.png)
+
+Obtain the actual DB Name (Not display):
+
+![ADBD Obtain DB Name](images/ADBD-DBName.png)
+
+Select Tool using the DB name:
+
+![ADBD Select Tool](images/ADBD-UseName.png)
+
+Sign in using your ADMIN credentials:
+
+![ADBD Sign In](images/ADBD-SignIn.png)
+
+Select additional Tools using top menu:
+
+![ADBD Additional Tool](images/ADBD-SelectTool.png)
+
+# Setup
+
+The following section shows how to link your VCN to ExaCS for private access from applications and workloads you are building.
 
 ## Pre-requisite 1 - DRG Attachment
 
