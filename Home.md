@@ -60,10 +60,15 @@ Generally, this tenancy supports many of the core OCI services within engineer c
   - OS Management Hub
   - Stack Monitoring
 - Virtual Cloud Networks
+- OKE Clusters
+  - Managed or Virtual
+- OCI Functions
+- Autonomous DB Serverless
+  - AJD, APEX, ADW, ATP
 - Object Storage
 - Block Storage 
 - FSS File Systems
-- Cloud Shell
+- Cloud Shell / Developer
 - Events / Metrics / Alarms
 - Email Delivery
 - Logging Analytics
