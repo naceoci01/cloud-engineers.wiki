@@ -16,7 +16,9 @@ All in compartment `cloud-engineering-shared / exacs`.  For ExaCS the administra
 
 ## Diagram of Compartment, VCN, Infra, Clusters, Connections
 
-TBD
+Current as of January 2025:
+
+![ExaCS Arch PHX](images/ExaCS-ADB-NACEOCI01-Jan%202025.png)
 
 # Setup
 
