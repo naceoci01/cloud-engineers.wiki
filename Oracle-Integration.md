@@ -71,3 +71,69 @@ sftp>
 We have created a shared Project that anyone can use, called `Cloud-Engineering-Shared`.  You can also manipulate your oewn projects here.  Take note of the user filter, which you may need to change in order see both your own and the shared projects.
 
 ![OIC Project Selection](images/OIC-Projects.png)
+
+## REST Adapter
+
+In order to invoke a REST endpoint from OIC, the requirement is to have a confidential app created in the Identity Domain.  We have done this for you, and this section will detail the invocation of the adapter.  This work follows the documentation for [Invoking OIC Flows](https://docs.oracle.com/en/cloud/paas/application-integration/rest-adapter/authenticate-requests-invoking-oic-integration-flows.html) .
+
+The assumption is that there a deployed OIC Integration with a Trigger for REST.  An example using the shared OIC instance is as follows:
+
+`https://cloud-engineering-shared-oic-axxduehrw7lz-px.integration.us-phoenix-1.ocp.oraclecloud.com/ic/api/integration/v1/flows/rest/TEST/1.0/test`
+
+### Creating (or using) a Base64 Header
+
+Per the docs, you use the Confidential App's Client ID and Secret to generate a base64-encoded string to use in order to invoke the OAuth endpoint for an actual access token.
+
+To obtain the Client ID and Secret, log in to the tenancy and [click here for the application](https://cloud.oracle.com/identity/domains/ocid1.domain.oc1..aaaaaaaagq3ren5ge2cm6snyzwpcw2ojpmys4kkzfhj3c7xi43eqq6ozfkia/applications/ocid1.domainapp.oc1.phx.amaaaaaacusexaiancfsxrgis4m42uv34xf5o6uwf7rp5des4te4yxuyrmza?tenant=naceoci01&domain=Default&region=us-phoenix-1)
+
+Copy the Client ID and Secret:
+
+![Client Creds](images/OIC-CC-Creds.png)
+
+Now use base64 (with whitespace removed) to create the header string:
+
+```bash
+prompt>>  echo -n "a7102355341048b08d1ab273bbbbad9f:xxxxx-xxxx-xxxx" |base64 -w 0
+YTcxMDIzNTUzNDEwNDhiMDhkMWFiMjczYmJiYmFkOWY6YmU1NjZiYzMtZmIwNS00MTNjLTgzMmItY2RiZmZiZDEzZjc5
+```
+
+To make things easy, add the value to an environment variable:
+```bash
+prompt>>> export BASIC=""
+```
+### Invoke the OAuth Access Endpoint
+
+Paste in the following, assuming the environmment variable `BASIC` is in place from the previous step.
+```bash
+prompt >>> curl -H "Authorization: Basic ${BASIC}" -H 'Content-Type: application/x-www-form-urlencoded;charset=UTF-8' --request POST https://idcs-896afd3fc6ca4e659b896064314abb7e.identity.oraclecloud.com:443/oauth2/v1/token -d 'grant_type=client_credentials&scope=https://8A01FB56E56249E0803F927566344A1E.integration.us-phoenix-1.ocp.oraclecloud.com:443urn:opc:resource:consumer::all'
+{"access_token":"ey...some_long_token","token_type":"Bearer","expires_in":3600}
+```
+
+Now copy the entire `access_token` into a new environment variable:
+
+```bash
+prompt >>> export ACCESS="ey...some_long_token"
+```
+
+### Invoke OIC Endpoint
+
+The actual Endpoint URL will come from the Endpoint Metadata section of the OIC Integration:
+
+![Invoke Endpoint](images/OIC-CC-InvokeEndpoint.png)
+
+Copy this link into an environment variable:
+
+```bash
+prompt >>> export OIC_URL=the_copied_endpoint_url
+```
+
+Invoke using the `ACCESS` and `OIC_URL` as follows:
+
+```bash
+prompt >>> curl --location --request GET "${OIC_URL}" --header "Authorization: Bearer ${ACCESS}"
+{
+  "glossary" : {
+    "title" : "foo"
+  }
+}
+```

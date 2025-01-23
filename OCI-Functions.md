@@ -11,7 +11,7 @@ We recommend Cloud Shell, but it is possible to use your local host.  Oracle doe
 If running locally, we recommend installing `fn` via Homebrew on Mac or similar package installer on other platforms.  
 
 ## Caveats to note
-* For OCI Login via Docker, we have an Identity Domain.  Your Docker Login will look like this: `docker login -u 'axxduehrw7lz/andrew.gregory@oracle.com' phx.ocir.io`
+* For OCI Login via Docker, we have an Identity Domain.  Your Docker Login will look like this: `docker login -u 'axxduehrw7lz/cloud-engineering-domain/andrew.gregory@oracle.com' phx.ocir.io`
 * DO NOT create policies yet - these are here for you already at the tenancy level. 
 
 ## Step Detail
