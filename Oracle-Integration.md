@@ -94,12 +94,12 @@ Now use base64 (with whitespace removed) to create the header string:
 
 ```bash
 prompt>>  echo -n "a7102355341048b08d1ab273bbbbad9f:xxxxx-xxxx-xxxx" |base64 -w 0
-YTcxMDIzNTUzNDEwNDhiMDhkMWFiMjczYmJiYmFkOWY6YmU1NjZiYzMtZmIwNS00MTNjLTgzMmItY2RiZmZiZDEzZjc5
+XXXXMDIzNTUzNDEwNDhiMDhkMWFiMjczYmJiYmFkOWY6YmU1NjZiYzMtZmIwNS00MTNjLTgzMmItY2RiZmZiZDEzZjc5
 ```
 
 To make things easy, add the value to an environment variable:
 ```bash
-prompt>>> export BASIC=""
+prompt>>> export BASIC="XXXXMDIzNTUzNDEwNDhiMDhkMWFiMjczYmJiYmFkOWY6YmU1NjZiYzMtZmIwNS00MTNjLTgzMmItY2RiZmZiZDEzZjc5"
 ```
 ### Invoke the OAuth Access Endpoint
 
