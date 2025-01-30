@@ -3,12 +3,18 @@ Welcome to the cloud-engineers wiki!
 # Onboarding and Login Tips
 The *NACEOCI01* tenancy is reserved for engineers in Vinay's org.  This is a lab environment, and is not for use with customer data.  To get access, [email](mailto:orasenatdpltintegration01_us@oracle.com) or [#integration01_tenancy_collaboration](https://sales-tech-div.slack.com/archives/C01SPKENK1C) the admins and we will create or activate your account.
 
-Your account will be based on SSO login, and require you to set up a second factor.  If this becomes broken for you, we can reset factors by contacting us on slack.
+Your account will be based on SSO login, and require you to set up a second factor.  If this becomes broken for you, we can reset factors by contacting us on slack. You should also read all of this page and look through the other sections in the wiki as you set up your demos.
 
 ## Onboarding SSO
 The tenancy has an Identity Domain called `cloud-engineering-domain`, in which all users are enabled for login via SSO.  Upon first login, you will be in the correct group, called `cloud-engineering-domain-users`, which gives you limited permission within the tenancy.
 
 There is (currently) an hourly script that creates both compartments and quota policies for new users, so you must wait up to an hour for your compartment and quota policies to be created.
+
+## Types of Login
+
+SSO Login is required for console access.  Multi-Factor Auth is disabled, as SSO covers this.
+
+API Keys, Auth tokens, and Customer Secret Keys (S3) are also allowed for your user account.  Remember that these keys should be protected. 
 
 # General Guidelines
 The following general guidelines should be adhered to.  Please read over these prior to creating resources:
@@ -18,6 +24,8 @@ The following general guidelines should be adhered to.  Please read over these p
 4) Tagging / Naming - Please make sure names make sense.  Calling things "test" or "demo" with no additional context makes things hard to find.
 5) Nightly Shutdown - Most services will allow the tenancy admins to perform nightly shutdown using the Schedule tags that get applied.  Please respect these tags and do not change anything to 24/7 unless there is a reason.  If you come in and find your DB or VMs shut down after creating, simply start them back up.
 6) Regions - We are supporting multiple regions.  Please create your resources correctly (Names, IP CIDR) based on what is needed.  In order to use cross-region networking and in order to have shutdiwn tags work properly, this matters.
+7) Policies - creation of policies is restricted throughout most of the tenancy.  It is possible to create a policy in your compartment, but only in support of Dynamic Groups.  If another policy statement is necessary, contact us.  
+8) Dynamic Groups - These can be created as needed, but only within the `cloud-engineering-domain`.  If Dynamic Groups are not in use, they may be deleted.
 
 ## Regions and CIDR
 
@@ -68,10 +76,18 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 - Object Storage
 - Block Storage 
 - FSS File Systems
+- Functions
+- API Gateway
+- AI
+  - Vision (with custom projects)
+  - Speech
+  - Document Understanding
+  - Text
 - Cloud Shell / Developer
 - Events / Metrics / Alarms
 - Email Delivery
 - Logging Analytics
+- Generative AI Endpoints (Chicago)
 
 ** We do not support creating GenAI clusters, as they are in high demand, and not allocated to our tenancy.
 
@@ -82,9 +98,11 @@ The following shared services exist.  We do this as some resources would be diff
 
 * ExaCS and Autonomous Dedicated - these are located ONLY in Phoenix in `root / cloud-engineering-shared / ExaCS`
 * Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`
-* Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`
+* Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`.  See [Integration Cloud](./Oracle-Integration.md)
 * Visual Builder Studio - Tenancy root PHX - see [Studio](./Visual-Builder.md)
-* Oracle Digital Assistant - TBD, compartment will be `cloud-engineering-shared / ODA`
+* Oracle Digital Assistant - Compartment is `cloud-engineering-shared / ODA`
+* Data Science - Compartment is `cloud-engineering-shared / DataScience`.  See [Using Data Science](./Data-Science.md)
+* Heatwave - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave.md)
 
 Where created, these will have policy access granted to engineers to operate within these resources in a limited manner.
 
