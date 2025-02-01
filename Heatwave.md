@@ -6,6 +6,8 @@ This means that all of the cloud-engineering group connects as the same MySQL us
 * Create a new database
 * Use an existing Database, such as airportdb (for Heatwave demo)
 
+**NOTE - MySQL shared is only in PHX region at this time**
+
 ## Setup 
 
 These instances are both set up for MySQL Proxied Groups.  This works by having a local MySQL user (cloudeng) that can be logged into by anyone in the `cloud-engineering-domain-users` group from the tenancy.
