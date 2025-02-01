@@ -24,4 +24,6 @@ Group (and thus permissions) are present:
 
 Again, put all assets in the correct compartment.  Follow the docs or [LiveLabs](https://apexapps.oracle.com/pls/apex/dbpm/r/livelabs/view-workshop?wid=673)
 
+**NOTE - Read but skip the tenancy configuration section - the dynamic group and policy already exist. **
+
 Contact the slack channel with any issues.
