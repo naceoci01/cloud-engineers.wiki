@@ -2,6 +2,8 @@
 
 Here are details on the OIC intance that is shared.  The instance is set to run 24/7.  In addition, it has been tested to run with multiple types of authenticated users for REST and SFTP.  Details below include a PostMan project that will demonstrate use of OAUTH.
 
+**NOTE - Shared instances are in PHX only at this time. 
+
 ## Details
 
 Compartment: `cloud-engineering-shared / OIC`
