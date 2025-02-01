@@ -1,6 +1,4 @@
-# Using Data Science
-
-Data Science is only configured to run within the compartment `cloud-engineering-shared / DataScience`.  In order to gain access to the compartment, there is a group you must request access to.  This group is called `cloud-engineering-domain / cloud-engineering-datascience-users`.  This group and the associated compartment-based dynamic group 
+Data Science is only configured to run within the compartment `cloud-engineering-shared / DataScience`.  In order to gain access to the compartment, there is a group you must request access to.  This group is called `cloud-engineering-domain / cloud-engineering-datascience-users`.  This group and the associated compartment-based dynamic group have access to resources in the same compartment, and could be modified to add access elsewhere. 
 
 ## Request Access
 
