@@ -57,7 +57,7 @@ Databases for ExaCS live only in the `cloud-engineering-shared / ExaCS` compartm
 
 ### Enablement
 
-ExaCS requires the use of the `DBSNMP` user.  Before setting up Database Management, you mus log into the database and execute the following in order to enable the correct user:
+ExaCS requires the use of the `DBSNMP` user.  Before setting up Database Management, you must log into the database and execute the following in order to enable the correct user:
 
 ``sql
 alter user DBSNMP account unlock;
@@ -80,7 +80,7 @@ The methods for connecting vary, but for ADB-S, the following shows how to use a
 
 ![Tools Wallet](images/TOOLS-Wallet.png)
 
-NOTE: you can also upload a Wallet zip file, but since it will collect your regional wwallet automatically, this is easier.
+NOTE: you can also upload a Wallet zip file, but since it will collect your regional wallet automatically, this is easier.
 
 For ExaCS and ADB-D, you will need to use the existing Private Endpoint:
 
