@@ -26,9 +26,10 @@ The following section shows how to link your VCN to ExaCS for private access fro
 ## Pre-requisite 1 - DRG Attachment
 
 In order to access databases from VMs in your VCN, you must attach your VCN to a shared Dynamic Routing Gateway, located in each region:
-- PHX - `cloud-engineering-shared / CloudEngineering-DRG-PHX`
-- IAD - `cloud-engineering-shared / CloudEngineering-DRG-IAD`
-- BOM - `cloud-engineering-shared / CloudEngineering-DRG-BOM`
+- Phoenix PHX - `cloud-engineering-shared / CloudEngineering-DRG-phx`
+- Ashburn IAD - `cloud-engineering-shared / CloudEngineering-DRG-iad`
+- Chicago ORD - `cloud-engineering-shared / CloudEngineering-DRG-ord`
+- Mumbai BOM - `cloud-engineering-shared / CloudEngineering-DRG-bom`
 
 ![VCN Before](images/VCN-Before-Attach.png)
 

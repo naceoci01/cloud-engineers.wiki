@@ -4,6 +4,12 @@ Dynamic Groups are now created within an OCI Identity Domain, which for this ten
 
 We've pre-created several Dynamic Groups in the Default Identity Domain, so as to enable multiple services without using (compartment+resource)-based Dynamic Groups, as usually documented.  Here are some examples:
 
+| Name | Description | Condition |
+| :------ | :--: | :---------------: |
+| all-datascience-DG | Defines all OCI Data Science | any { resource.type='datasciencenotebooksession',resource.type='dataflow-family',resource.type='datasciencemodeldeployment',resource.type='datasciencejobrun'}   |
+| all-adb-instances | Allows any instance to be an ADB instance - Resource Principal   | resource.type='autonomousdatabase' |
+| all-functions-DG  | Defines all OCI Functions | resource.type = 'fnfunc' |
+| all-genai-agents-DG | Defines all OCI GenaAI Agents or Ingestion Jobs | any { resource.type = 'genaiagent', resource.type='genaiagentdataingestionjob'} |
 
 
 ## Self-Creation of Dynamic Groups
