@@ -1,4 +1,12 @@
-# Self-Creation of Dynamic Groups
+Dynamic Groups are now created within an OCI Identity Domain, which for this tenancy is called `cloud-engineering-domain`.  They can also be created in the Default Identity Domain, and thus both places need to be checked prior to needing to create one.  
+
+## Existing Dynamic Groups
+
+We've pre-created several Dynamic Groups in the Default Identity Domain, so as to enable multiple services without using (compartment+resource)-based Dynamic Groups, as usually documented.  Here are some examples:
+
+
+
+## Self-Creation of Dynamic Groups
 
 Dynamic Groups are now created within an OCI Identity Domain, which for this tenancy is called `cloud-engineering-domain`.  Cloud engineers are not given a dynamic group by default, but can create one as per needs.  This must be done from the Identity domains screen.  Please only create a Dynamic Group if needed, and give it a good name and description.  
 
