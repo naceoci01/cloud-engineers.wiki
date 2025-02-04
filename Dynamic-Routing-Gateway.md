@@ -21,6 +21,6 @@ For example, if you need PHX and IAD, you might choose `11.65.40.0/24` for PHX a
 
 For more details on setting up ExaCS or ADB-d connectivity (Infra only in Phoenix), please check here:
 
-[ExaCS](https://github.com/naceoci01/cloud-engineers/wiki/ExaCS-or-ADB-Dedicated.md#pre-requisite-1---drg-attachment)
+[ExaCS](wiki/ExaCS-or-ADB-Dedicated#pre-requisite-1---drg-attachment)
 
 **NOTE - You can conenct to ExaCS or ADB from other regions, even though they are in PHX.  The DRG and Remote Peering should work.**
