@@ -1,14 +1,15 @@
 Welcome to the cloud-engineers wiki!
 
-# Onboarding and Login Tips
 The *NACEOCI01* tenancy is reserved for engineers in Vinay's org.  This is a lab environment, and is not for use with customer data.  To get access, [email](mailto:orasenatdpltintegration01_us@oracle.com) or [#integration01_tenancy_collaboration](https://sales-tech-div.slack.com/archives/C01SPKENK1C) the admins and we will create or activate your account.
 
 Your account will be based on SSO login, and require you to set up a second factor.  If this becomes broken for you, we can reset factors by contacting us on slack. You should also read all of this page and look through the other sections in the wiki as you set up your demos.
 
+**Please read this entire page before proceeding, as there are important details. Additional topics are separated into separate pages.**
+
 ## Onboarding SSO
 The tenancy has an Identity Domain called `cloud-engineering-domain`, in which all users are enabled for login via SSO.  Upon first login, you will be in the correct group, called `cloud-engineering-domain-users`, which gives you limited permission within the tenancy.
 
-There is (currently) an hourly script that creates both compartments and quota policies for new users, so you must wait up to an hour for your compartment and quota policies to be created.
+**There is (currently) an cron-based script that creates both compartments and quota policies for new users, so you must wait up to an hour for your compartment and quota policies to be created.**
 
 ## Types of Login
 
@@ -26,6 +27,7 @@ The following general guidelines should be adhered to.  Please read over these p
 6) Regions - We are supporting multiple regions.  Please create your resources correctly (Names, IP CIDR) based on what is needed.  In order to use cross-region networking and in order to have shutdiwn tags work properly, this matters.
 7) Policies - creation of policies is restricted throughout most of the tenancy.  It is possible to create a policy in your compartment, but only in support of Dynamic Groups.  If another policy statement is necessary, contact us.  
 8) Dynamic Groups - These can be created as needed, but only within the `cloud-engineering-domain`.  If Dynamic Groups are not in use, they may be deleted.
+9) Quotas - We have compartment quotas implemented per engineer compartment.  These are automatically allocated when you compartment is created.  More on quotas here. 
 
 ## Regions and CIDR
 
@@ -47,12 +49,19 @@ For now, to see the list of attached VCNs and choose a free /24 range, click thi
 
 And then click "Get all Route Rules" - scroll through and choose an appropriate X and Y that is not taken in order to create your VCN.
 
-## Compartments to use
+## Compartments and Quota
 
 Each engineer will use a compartment under `root / cloud-engineering`.  Each compartment will be named as your email without @oracle.com.  Put your resources there.  Each compartment will be granted a resource quota and will be limited in the types of resources to create.
 
 Upon first SSO login, please wait until your compartment is created - do not attempt to create yourself.  
 
+The quotas may change over time, but here is a summary of what to expect, per engineer:
+- A limited number of OCPUs / Memory of specific Instance types
+- (2) VCNs per region
+- A limited number of OCPUs and Storage for Autonomous DBs
+- 4096G Block Storage
+- 100GB of NoSQL tables
+- (1) FSS Mount and (1) Filesystem
 
 ## Engineer Services Available
 
@@ -73,6 +82,7 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 - OCI Functions
 - Autonomous DB Serverless
   - AJD, APEX, ADW, ATP
+- NoSQL Tables
 - Object Storage
 - Block Storage 
 - FSS File Systems
@@ -91,7 +101,6 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 
 ** We do not support creating GenAI clusters, as they are in high demand, and not allocated to our tenancy.
 
-
 ## Shared Services
 
 The following shared services exist.  We do this as some resources would be difficult to maintain in different compartments, or if it is a limited resource:
@@ -105,4 +114,3 @@ The following shared services exist.  We do this as some resources would be diff
 * Heatwave - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave.md)
 
 Where created, these will have policy access granted to engineers to operate within these resources in a limited manner.
-

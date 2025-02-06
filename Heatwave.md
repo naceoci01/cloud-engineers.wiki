@@ -104,6 +104,109 @@ CALL sys.heatwave_unload(JSON_ARRAY("airportdb"),NULL);
 CALL sys.heatwave_load(JSON_ARRAY("airportdb"),NULL);
 ```
 
+## Database Creation
+
+Check to ensure that the name you want is available.  For example, to create database `andrew`, it should not already exist:
+
+```
+ MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| airportdb          |
+| information_schema |
+| mysql              |
+| mysql_audit        |
+| performance_schema |
+| sys                |
+| test               |
++--------------------+
+7 rows in set (0.0016 sec)
+```
+
+Create the database as normal:
+
+```
+ MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  SQL > create database andrew;
+Query OK, 1 row affected (0.0069 sec)
+ MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| airportdb          |
+| andrew             |
+| information_schema |
+| mysql              |
+| mysql_audit        |
+| performance_schema |
+| sys                |
+| test               |
++--------------------+
+8 rows in set (0.0016 sec)
+ MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  SQL > use andrew;
+Default schema set to `andrew`.
+Fetching global names, object names from `andrew` for auto-completion... Press ^C to stop.
+ MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  andrew  SQL >
+```
+
+Remember to drop your database if you no longer need it.
+
 ## Monitoring MySQL
 
 Database Management is set up for MySQL instances.  Navigate using the OCI Console to the instance page, and you will see the metrics available.  Metrics Explorer and alarms are also available to members of the MySQL group.
+
+## Connecting with non-default OCI Profile
+
+If you need to use a different OCI Config profile, aside from DEFAULT, confirm first that the tenancy access is correct.  Do this with `oci os ns get` or `oci --profile NACEOCI01 os ns get` if the profile is named as further below.
+
+```
+[opc@instance-osmh ~]$ cat ~/.oci/config
+[NACXEOCI01]
+user=ocid1.user.oc1..aaaaaaaan6dpwgyr43ds6hyuijgt73eq67tqb4ntcxstxntpjikifw7uj4qa
+fingerprint=5b:0a:43:58:38:3c:47:e7:77:e9:9e:4b:78:46:cb:54
+key_file=/home/opc/.oci/oci_api_key.pem
+tenancy=ocid1.tenancy.oc1..aaaaaaaaym4bdw2ixry2j5njloudpbmer3hu3epvthxzk4aqzcymk5vfku6q
+region=us-phoenix-1
+[opc@instance-osmh ~]$ oci --profile NACEOCI01 os ns get
+{
+  "data": "axxduehrw7lz"
+}
+```
+
+By seeing the error below, you can see that DEFAULT does not exist.  
+
+```
+[opc@instance-osmh ~]$ mysqlsh ocid1.user.oc1..aaaaaaaan6dpwgyr43ds6hyuijgt73eq67tqb4ntcxstxntpjikifw7uj4qa@mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com --auth-method=authentication_oci_client
+Config profile: [DEFAULT] is not present in config file: /home/opc/.oci/config
+MySQL Shell 8.4.4
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+Creating a session to 'ocid1.user.oc1..aaaaaaaan6dpwgyr43ds6hyuijgt73eq67tqb4ntcxstxntpjikifw7uj4qa@mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com?auth-method=authentication_oci_client'
+ArgumentError: X protocol error: Failed to set the authentication method: Invalid value for option
+Classic protocol error: MySQL Error 1 (HY000): Unknown MySQL error
+[opc@instance-osmh ~]$
+```
+Fix that by adding `--authentication-oci-client-config-profile=NACEOCI01` as shown below.  The connection succeeds.
+
+```
+[opc@instance-osmh ~]$ mysqlsh ocid1.user.oc1..aaaaaaaan6dpwgyr43ds6hyuijgt73eq67tqb4ntcxstxntpjikifw7uj4qa@mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com --auth-method=authentication_oci_client --authentication-oci-client-config-profile=NACEOCI01
+An error occurred during the client server handshake.
+MySQL Shell 8.4.4
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+Creating a session to 'ocid1.user.oc1..aaaaaaaan6dpwgyr43ds6hyuijgt73eq67tqb4ntcxstxntpjikifw7uj4qa@mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com?auth-method=authentication_oci_client&authentication-oci-client-config-profile=NACEOCI01'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 14726
+Server version: 8.4.4-cloud MySQL Enterprise - Cloud
+No default schema selected; type \use <schema> to set one.
+ MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  SQL > \q
+Bye!
+```
