@@ -105,8 +105,8 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 
 The following shared services exist.  We do this as some resources would be difficult to maintain in different compartments, or if it is a limited resource:
 
-* ExaCS and Autonomous Dedicated - these are located ONLY in Phoenix in `root / cloud-engineering-shared / ExaCS`
-* Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`
+* ExaCS and Autonomous Dedicated - these are located ONLY in Phoenix in `root / cloud-engineering-shared / ExaCS`.  See [ExaCS and ADB-D](./ExaCS-or-ADB-Dedicated.md) and [ADB-D External Access](./External-Access-To-ADB-Dedicated.md)
+* Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`.  See [Shared Vault](./Shared-Vault.md)
 * Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`.  See [Integration Cloud](./Oracle-Integration.md)
 * Visual Builder Studio - Tenancy root PHX - see [Studio](./Visual-Builder.md)
 * Oracle Digital Assistant - Compartment is `cloud-engineering-shared / ODA`
