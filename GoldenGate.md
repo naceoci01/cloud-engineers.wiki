@@ -10,7 +10,7 @@ Create Connection objects in the shared compartment, and then assign them to the
 
 ## Streaming Analytics
 
-TBD
+TBD - V2
 
 ## Data Transforms
 
