@@ -19,64 +19,41 @@ Current as of January 2025:
 
 ![ExaCS Arch PHX](images/ExaCS-ADB-NACEOCI01-Jan%202025.png)
 
-# Setup
+# Connections
 
-The following section shows how to link your VCN to ExaCS for private access from applications and workloads you are building.
+We have established multiple paths to connect to databases.
 
-## Pre-requisite 1 - DRG Attachment
+1) via ExaCS Bastion (already created)
+2) Load Balancers for ADB-D (for APEX / SQLDevWeb)
+3) From OCI VMs using SQL*Plus, SQLcl and other tools
+4) Using [SQL Tools within OCI](./Database-Management-And-Tools.md#sql-worksheet)
 
-In order to access databases from VMs in your VCN, you must attach your VCN to a shared Dynamic Routing Gateway, located in each region:
-- Phoenix PHX - `cloud-engineering-shared / CloudEngineering-DRG-phx`
-- Ashburn IAD - `cloud-engineering-shared / CloudEngineering-DRG-iad`
-- Chicago ORD - `cloud-engineering-shared / CloudEngineering-DRG-ord`
-- Mumbai BOM - `cloud-engineering-shared / CloudEngineering-DRG-bom`
+### Bastion 
 
-![VCN Before](images/VCN-Before-Attach.png)
+Create a bastion session on the ExaCS Bastion:
 
-![Attach](images/VCN-Select-DRG.png)
+![ExaCS VSCode](./images/ExaCS-Bastion-Session.png)
 
-## Pre-requsisite 2 - VCN DNS Resolver
+Then connect via your local shell - leve the shell open as it appears to "hang":
 
-You should use the ExaCS VCN private DNS view in your VNC, as shown here:
-
-![VCN Before](images/ExaCS-VCN-DNS.png)
-
-![View Compartment](images/ExaCS-Select-View-Comp.png)
-
-![View Select](images/ExaCS-Select-DNS-View.png)
-
-Once this is done, `nslookup` works from VMs in your VCN.  The example below is an ADB-D SCAN Address being lookup up from a compute VM in an engineer compartment.
+```bash
+agregory@agregory-mac ~ % ssh -N -L 1521:172.17.100.18:1521 -p 22 ocid1.bastionsession.oc1.phx.amaaaaaabv6267iafqng2jshy5dt2aa2qliprde5wempsoijkfbsvjzwzqiq@host.bastion.us-phoenix-1.oci.oraclecloud.com
+(hang)
 
 ```
-[opc@instance-osmh ~]$ nslookup host-zrvck-scan.client.exacsvcn.oraclevcn.com
-Server:         169.254.169.254
-Address:        169.254.169.254#53
+Connect via SQLDev, VSCode, or other tools to your local host on 1521.  This is VSCode
 
-Non-authoritative answer:
-Name:   host-zrvck-scan.client.exacsvcn.oraclevcn.com
-Address: 172.17.100.130
-Name:   host-zrvck-scan.client.exacsvcn.oraclevcn.com
-Address: 172.17.100.44
-Name:   host-zrvck-scan.client.exacsvcn.oraclevcn.com
-Address: 172.17.100.83
-** server can't find host-zrvck-scan.client.exacsvcn.oraclevcn.com: NXDOMAIN
-```
+![ExaCS VSCode](./images/ExaCS-VSCode-Bastion.png)
 
-## Pre-requisite 3 - VCN Routing to DRG
+VSCode uses Oracle's SQL Developer plugin (recommended).  You can open SQLcl right from your shell:
 
-Once the DRG is attached to your VCN, route traffic destined to the Client Subnet of ExaCS, which is *172.17.100.0/24*.
+![SQLCL via Bastion](./images/ExaCS-SQLCL.png)
 
-This requires a Route Rule in any Route table within your VCN that needs access.  Typically this is your private subnet where an application tier would live, or a database tier containing other DB instances.
+### Direct OCI VM Connections
 
-![VM Cluster](images/ExaCS-Route-Table.png)
+Please read over and connect to the DRG prior to continuing:
 
-## Pre-requisite 4 - Egress
-
-This requirement is to allow outbound traffic from your VCN to ExaCS subnet.  If you already have Egress to all IPs (VCN default), then there is no action here.
-
-![VM Cluster](images/ExaCS-Open-Egress.png)
-
-Otherwise, use either a Security List or VCN to establish Egress to *172.17.100.0/24*
+[CONNECT TO DRG!!](./Dynamic-Routing-Gateway.md)
 
 ## Connection Test
 
@@ -105,15 +82,13 @@ Create an ExaCS DB within one of the existing ExaCS VM Clusters.  We recommend u
 
 ARS is configured within the tenancy.  It can be enabled for ExaCS databases.  Please choose the Bronze policy to save on cost.
 
-
 # Creation of ADB Database
 
-TBD
+Create Autonomous Container Databases or Autonomous Databases within the ExaCS compartment.  These can be connected to via your OCI VMs (See [DRG Page](./Dynamic-Routing-Gateway.md)).  
 
 ## Using Database Management
 
 DB Management is available for any database on ExaCS or ADB-D.  Please only use Full Management if needed.  We have created a Private Endpoint for DBM, so please do not try to create one yourself.
-
 
 ## ADB Free Option
 

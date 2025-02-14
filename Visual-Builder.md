@@ -10,3 +10,11 @@ We've created a shared instance of Visual Builder Studio for all engineers to sh
 ## Administrators
 
 Contact the slack channel and @ Ashritha Malli or Akshay Saxena or Nolan Trouve
+
+## Visual Builder (Standalone)
+
+Region: ORD (Chicago)
+Instance: `ocid`
+URL: [Visual Builder Dev (ORD)](https://cloud-engineering-shared-vb-ord-vb-axxduehrw7lz.builder.us-chicago-1.ocp.oraclecloud.com/ic/builder/)
+
+ServiceDevelopers: `cloud-engineering-domain/cloud-engineering-domain-users`
