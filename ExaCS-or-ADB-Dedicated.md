@@ -26,7 +26,7 @@ We have established multiple paths to connect to databases.
 1) via ExaCS Bastion (already created)
 2) Load Balancers for ADB-D (for APEX / SQLDevWeb)
 3) From OCI VMs using SQL*Plus, SQLcl and other tools
-4) Using [SQL Tools within OCI](./Database-Management-And-Tools.md#sql-worksheet)
+4) Using [SQL Tools within OCI](./Database-Management-And-Tools#sql-worksheet)
 
 ### Bastion 
 
@@ -53,7 +53,7 @@ VSCode uses Oracle's SQL Developer plugin (recommended).  You can open SQLcl rig
 
 Please read over and connect to the DRG prior to continuing:
 
-[CONNECT TO DRG!!](./Dynamic-Routing-Gateway.md)
+[CONNECT TO DRG!!](./Dynamic-Routing-Gateway)
 
 ## Connection Test
 
