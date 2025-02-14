@@ -10,18 +10,17 @@ Bastion is created in `cloud-engineering-shared / Postgres` and all users in the
 
 [OCI Postgres](https://docs.oracle.com/en-us/iaas/Content/postgresql/connect-to-db.htm)
 
-You can use VSCode extensions this way
+You can use VSCode extensions, command line on your machine, or code/scipts to connect.
 
-## OCI VM
+## Connect via OCI VM
 
-To connect to Postgres VCN from your VCN, follow the same steps as Exa or MySQL.  Your VCN must be in the 11.X.Y.0/24 or 10.X.Y.0/24 range to connect:
+To connect to Postgres VCN from your VCN, follow the same steps as Exa or MySQL.  Please read over and connect to the DRG prior to continuing:
 
-1) Attach to DRG
-2) DNS Resolver
-3) Egress
-4) Route rule to DRG for 172.17.104.0/24 
+[CONNECT TO DRG!!](./Dynamic-Routing-Gateway)
 
-### Install client
+For Postgres specifically, you need egress to port 5432 and a route to DRG for 172.17.104.0/24 
+
+## Install client
 
 On OCI VM, install Postgres client via DNF:
 

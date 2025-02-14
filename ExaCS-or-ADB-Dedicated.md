@@ -84,7 +84,7 @@ ARS is configured within the tenancy.  It can be enabled for ExaCS databases.  P
 
 # Creation of ADB Database
 
-Create Autonomous Container Databases or Autonomous Databases within the ExaCS compartment.  These can be connected to via your OCI VMs (See [DRG Page](./Dynamic-Routing-Gateway.md)).  
+Create Autonomous Container Databases or Autonomous Databases within the ExaCS compartment.  These can be connected to via your OCI VMs (See [DRG Page](./Dynamic-Routing-Gateway)).  
 
 ## Using Database Management
 

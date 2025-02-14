@@ -8,7 +8,21 @@ This means that all of the cloud-engineering group connects as the same MySQL us
 
 **NOTE - MySQL shared is only in PHX region at this time**
 
-## Setup 
+## Connections
+
+Connect to MySQL via OCI Bastion and then local clients, or directly from an OCI VM in your own VCN.
+
+Connecting to OCI MySQL is documented here.  Below there is more detail on using MySQL Mapped users, which is how the shared instances are set up.
+
+[Connection](https://docs.oracle.com/en-us/iaas/mysql-database/doc/connecting-db-system1.html)
+
+### Direct OCI VM Connections
+
+Please read over and connect to the DRG prior to continuing:
+
+[CONNECT TO DRG!!](./Dynamic-Routing-Gateway)
+
+### VM Setup 
 
 These instances are both set up for MySQL Proxied Groups.  This works by having a local MySQL user (cloudeng) that can be logged into by anyone in the `cloud-engineering-domain-users` group from the tenancy.
 
@@ -210,3 +224,13 @@ No default schema selected; type \use <schema> to set one.
  MySQL  mysql-prod.mysqlsubnet.mysqlvcn.oraclevcn.com:3306 ssl  SQL > \q
 Bye!
 ```
+
+## Using GoldenGate for MySQL
+
+There is a shared user for GoldenGate to 
+
+[GoldenGate Setup](https://docs.oracle.com/en/middleware/goldengate/core/23/coredoc/prepare-database-user-oracle-goldengate-processes-mysql.html)
+
+## MySQL via Bastion and VSCode
+
+This is working, but needs to be documented.
