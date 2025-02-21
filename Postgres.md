@@ -57,6 +57,28 @@ You can connect either from an OCI VN via the DRG, or via Bastion.  The bastion 
 If you connected your VCN to the DRG and set up routing, you can simply connect from the VM to Postgres:
 
 ```
+[opc@instance-osmh ~]$ psql -U cloudeng -h primary.7pay6bjfabupdtxjmg2dtvcba4jjsa.postgresql.us-phoenix-1.oci.oraclecloud.com
+Password for user cloudeng:
+psql (13.18, server 15.6)
+WARNING: psql major version 13, server major version 15.
+         Some psql features might not work.
+SSL connection (protocol: TLSv1.2, cipher: ECDHE-RSA-AES256-GCM-SHA384, bits: 256, compression: off)
+Type "help" for help.
+
+cloudeng=> \l
+                                         List of databases
+   Name    |     Owner     | Encoding |   Collate   |    Ctype    |        Access privileges
+-----------+---------------+----------+-------------+-------------+---------------------------------
+ agdemo    | cloudeng      | UTF8     | en_US.UTF-8 | en_US.UTF-8 |
+ cloudeng  | cloudeng      | UTF8     | en_US.UTF-8 | en_US.UTF-8 |
+ postgres  | postgres      | UTF8     | en_US.UTF-8 | en_US.UTF-8 |
+ template0 | oci_superuser | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/oci_superuser               +
+           |               |          |             |             | oci_superuser=CTc/oci_superuser
+ template1 | oci_superuser | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/oci_superuser               +
+           |               |          |             |             | oci_superuser=CTc/oci_superuser
+(5 rows)
+
+cloudeng=>
 ```
 
 ### From Local PC
