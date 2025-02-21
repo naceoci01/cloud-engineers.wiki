@@ -6,6 +6,8 @@ Your account will be based on SSO login, and require you to set up a second fact
 
 **Please read this entire page before proceeding, as there are important details. Additional topics are separated into separate pages.**
 
+**If you are looking for ANY SHARED Service (ExaCS, Data Science, Etc), [CLICK HERE!](#shared-services).**
+
 ## Onboarding SSO
 The tenancy has an Identity Domain called `cloud-engineering-domain`, in which all users are enabled for login via SSO.  Upon first login, you will be in the correct group, called `cloud-engineering-domain-users`, which gives you limited permission within the tenancy.
 
@@ -15,21 +17,23 @@ The tenancy has an Identity Domain called `cloud-engineering-domain`, in which a
 
 SSO Login is required for console access.  Multi-Factor Auth is disabled, as SSO covers this.
 
-API Keys, Auth tokens, and Customer Secret Keys (S3) are also allowed for your user account.  Remember that these keys should be protected. 
+API Keys, Auth tokens, and Customer Secret Keys (S3) are also allowed for your user account.  Remember that these keys should be well-protected. 
+
+Email Delivery (SMTP) passwords are also available.
 
 # General Guidelines
 The following general guidelines should be adhered to.  Please read over these prior to creating resources:
 
 1) BYOL Only - For any service offering a BYOL or license-included SKU, *NEVER* choose License-Included.  The functionality is the same, so chooe BYOL for the lower price.
 2) Cost - Our cost center pays for everything we spin up.  Do not spin up environments the stay running indefinitely.  The smallest possible OCPU count, storage, etc.  Also if it is a new or limited resource, please ask in the channel, as we may need to add limits, permissions, bidgets, etc.
-4) Tagging / Naming - Please make sure names make sense.  Calling things "test" or "demo" with no additional context makes things hard to find.
+4) Tagging / Naming - Please make sure names make sense.  Calling things "test" or "demo" with no additional context makes things hard to find.  If you are creating things in multiple regions, add a region code in the name.  ie `instance-phx`.
 5) Nightly Shutdown - Most services will allow the tenancy admins to perform nightly shutdown using the Schedule tags that get applied.  Please respect these tags and do not change anything to 24/7 unless there is a reason.  If you come in and find your DB or VMs shut down after creating, simply start them back up.
-6) Regions - We are supporting multiple regions.  Please create your resources correctly (Names, IP CIDR) based on what is needed.  In order to use cross-region networking and in order to have shutdiwn tags work properly, this matters.
+6) Regions - We are supporting multiple regions.  Please create your resources correctly (Names, IP CIDR) based on what is needed.  In order to use cross-region networking and in order to have shutdown tags work properly, this matters.
 7) Policies - creation of policies is restricted throughout most of the tenancy.  It is possible to create a policy in your compartment, but only in support of Dynamic Groups.  If another policy statement is necessary, contact us.  
 8) Dynamic Groups - These can be created as needed, but only within the `cloud-engineering-domain`.  If Dynamic Groups are not in use, they may be deleted.
-9) Quotas - We have compartment quotas implemented per engineer compartment.  These are automatically allocated when you compartment is created.  More on quotas here. 
+9) Quotas - We have compartment quotas implemented per engineer compartment.  These are automatically allocated when you compartment is created.  More on quotas [here](#compartments-and-quota). 
 
-## Regions and CIDR
+## Regions and CIDR Ranges
 
 In order to allow Dynamic Routing Gateway and connections to ExaCS and between regions, we are asking that engineers use /24 for any VCN you create.  DO NOT use a /16 default size or default CIDR range for your VCN.  The following are required if you plan to conenct to the DRG:
 
@@ -42,12 +46,14 @@ In order to allow Dynamic Routing Gateway and connections to ExaCS and between r
 
 ### Choosing a CIDR
 
-We will eventually publish a list of connected DRG CIDR blocks, so chooses an appropriate X and Y value that is not taken already, and then attach to the DRG so that your CIDR is in the list.
+To choose an appropriate X and Y value that is not taken already, and then attach to the DRG so that your CIDR is in the list.
 
-For now, to see the list of attached VCNs and choose a free /24 range, click this link:
+To see the list of attached VCNs and choose a free /24 range, click this link:
 [DRG PHX](https://cloud.oracle.com/networking/drgs/ocid1.drg.oc1.phx.aaaaaaaauqqutjxczld3g675nu3hk4ojgwk2ke6cmrbtbo7unpzhmwxprgta/drg-route-table/ocid1.drgroutetable.oc1.phx.aaaaaaaa37z3navbozoorjig3v2xwfj5gyxeujy63xxkyvp5anriviokqltq?region=us-phoenix-1)
 
-And then click "Get all Route Rules" - scroll through and choose an appropriate X and Y that is not taken in order to create your VCN.
+And then click "Get all Route Rules" - scroll through and choose an appropriate X and Y that is not taken in order to create your VCN.  
+
+If you need more resources than what is allotted within a single region, please reach out to the Slack Channel and we will work with you.  
 
 ## Compartments and Quota
 
@@ -55,11 +61,14 @@ Each engineer will use a compartment under `root / cloud-engineering`.  Each com
 
 Upon first SSO login, please wait until your compartment is created - do not attempt to create yourself.  
 
+As part of compartment creation your compartment has quotas on creation of resources.  Resources that are limited or expensive are available, but follow the shared approach.  This means that the administrators create and set up these resources, and make them available to you.
+
 The quotas may change over time, but here is a summary of what to expect, per engineer:
 - A limited number of OCPUs / Memory of specific Instance types
 - (2) VCNs per region
 - A limited number of OCPUs and Storage for Autonomous DBs
-- 4096G Block Storage
+- 1024GB and 8OCPU for BaseDB
+- 4096GB Block Storage
 - 100GB of NoSQL tables
 - (1) FSS Mount and (1) Filesystem
 
@@ -86,7 +95,7 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 - Object Storage
 - Block Storage 
 - FSS File Systems
-- Functions
+- OCI DNS
 - API Gateway
 - AI
   - Vision (with custom projects)
@@ -105,12 +114,17 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 
 The following shared services exist.  We do this as some resources would be difficult to maintain in different compartments, or if it is a limited resource:
 
-* ExaCS and Autonomous Dedicated - these are located ONLY in Phoenix in `root / cloud-engineering-shared / ExaCS`.  See [ExaCS and ADB-D](./ExaCS-or-ADB-Dedicated.md) and [ADB-D External Access](./External-Access-To-ADB-Dedicated.md)
-* Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`.  See [Shared Vault](./Shared-Vault.md)
-* Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`.  See [Integration Cloud](./Oracle-Integration.md)
-* Visual Builder Studio - Tenancy root PHX - see [Studio](./Visual-Builder.md)
-* Oracle Digital Assistant - Compartment is `cloud-engineering-shared / ODA`
-* Data Science - Compartment is `cloud-engineering-shared / DataScience`.  See [Using Data Science](./Data-Science.md)
-* Heatwave - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave.md)
+**NOTE - These are in PHX region unless noted otherwise.**
+
+* ExaCS and Autonomous Dedicated - Compartment in `root / cloud-engineering-shared / ExaCS`.  See [ExaCS and ADB-D](./ExaCS-or-ADB-Dedicated.md) and [ADB-D External Access](./External-Access-To-ADB-Dedicated.md)
+* Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`.  See [Shared Vault](./Shared-Vault)
+* Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`.  See [Integration Cloud](./Oracle-Integration)
+* Oracle Analytics Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OAC`.  See [Analytics Cloud](./Oracle-Analytics-Cloud)
+* Visual Builder Studio - Tenancy root PHX - see [Studio](./Visual-Builder)
+* Oracle Digital Assistant - Compartment is `cloud-engineering-shared / ODA`.  See [Digital Assistant](./Digital-Assistant)
+* Data Science - Compartment is `cloud-engineering-shared / DataScience`.  See [Using Data Science](./Data-Science)
+* Heatwave - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave)
+* Postgres - Compartment is `cloud-engineering-shared / Postgres`.  See [Using Postgres](./Postgres)
+* OpenSearch - TBD - being built
 
 Where created, these will have policy access granted to engineers to operate within these resources in a limited manner.

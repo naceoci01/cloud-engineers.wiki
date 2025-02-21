@@ -1,10 +1,10 @@
-Postgres is enabled in a shared compartment.  Request access to the group called `cloud-engineering-postgres-users`.  
+Postgres is enabled in a shared compartment.  You have the option to connect to a pre-existing shared instance, or to request access to the group called `cloud-engineering-postgres-users`.  Engineers only need to add the group to your profile in order to create new Postgres resources.  The shared Postgres systems can simply be connected to with no other permission.
 
-## Connections
+## Accessing Postgres
 
-Connect via OCI VM or a Bastion.
+Connect to Postgres either via your own OCI VM or publicly via OCI Bastion, which is already created.
 
-## Bastion
+### Bastion
 
 Bastion is created in `cloud-engineering-shared / Postgres` and all users in the group listed above can create sessions.  Follow docs here:
 
@@ -12,7 +12,7 @@ Bastion is created in `cloud-engineering-shared / Postgres` and all users in the
 
 You can use VSCode extensions, command line on your machine, or code/scipts to connect.
 
-## Connect via OCI VM
+### Connect via OCI VM
 
 To connect to Postgres VCN from your VCN, follow the same steps as Exa or MySQL.  Please read over and connect to the DRG prior to continuing:
 
@@ -20,7 +20,7 @@ To connect to Postgres VCN from your VCN, follow the same steps as Exa or MySQL.
 
 For Postgres specifically, you need egress to port 5432 and a route to DRG for 172.17.104.0/24 
 
-## Install client
+## Install Client
 
 On OCI VM, install Postgres client via DNF:
 
@@ -47,7 +47,21 @@ Is this ok [y/N]: y
 ```
 ## Connect
 
+We have creae a user called `cloudeng` with the ability to create a database and with the role `pg_write_all_data`.
+The password for this user is located in the Vault - [click here](https://cloud.oracle.com/security/kms/ocid1.vault.oc1.phx.eftvgpwqaaa2i.abyhqljscurjhoweqfyeuzk7guidx6hesvfrn6gh65flmgpm3o7zafckc7qq/secrets/ocid1.vaultsecret.oc1.phx.amaaaaaabv6267iagfgcezp6fsc4yyujlhqqni6o5c4kygbk2ombes5ahzbq?region=us-phoenix-1)
+
 You can connect either from an OCI VN via the DRG, or via Bastion.  The bastion has already been created in the `cloud-engineering-sahred/Postgres` compartment.   You must create a Port Forward session to port 5432 and then copy the URL.
+
+### From an OCI VM 
+
+If you connected your VCN to the DRG and set up routing, you can simply connect from the VM to Postgres:
+
+```
+```
+
+### From Local PC
+
+If you need to connect to Postgres from your laptop or a client such as VSCode, first establish a bastion session.
 
 ![Bastion Session](images/Postgres-Bastion-Session.png)
 
@@ -60,11 +74,24 @@ agregory@agregory-mac ~ % ssh  -N -L 5432:172.17.104.158:5432 -p 22 ocid1.bastio
 Then from another shell, connect as per the documentation:
 
 ```
-agregory@agregory-mac ~ % psql "sslmode=verify-full sslrootcert=/tmp/postgres-ca.pub host=primary.7pay6bjfabupdtxjmg2dtvcba4jjsa.postgresql.us-phoenix-1.oci.oraclecloud.com hostaddr=127.0.0.1 dbname=andrew2 user=postgres"
-Password for user postgres:
+agregory@agregory-mac ~ % psql -U cloudeng -h localhost
+Password for user cloudeng:
 psql (17.3, server 15.6)
 SSL connection (protocol: TLSv1.2, cipher: ECDHE-RSA-AES256-GCM-SHA384, compression: off, ALPN: none)
 Type "help" for help.
+cloudeng=>
+```
 
-andrew2=>
+## Create a Database
+
+Once connected, create a database and select it.
+
+```
+cloudeng=> create database agdemo;
+CREATE DATABASE
+cloudeng=> \c agdemo
+psql (17.3, server 15.6)
+SSL connection (protocol: TLSv1.2, cipher: ECDHE-RSA-AES256-GCM-SHA384, compression: off, ALPN: none)
+You are now connected to database "agdemo" as user "cloudeng".
+agdemo=>
 ```

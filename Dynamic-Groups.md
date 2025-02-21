@@ -30,3 +30,24 @@ This allows for an instance meeting the dynamic group criteria to call OCI Funct
 
 ![Domain Screen](images/DynGroup-Domain.png)
 ![Create Screen](images/DynGroup-Create.png)
+
+## Dynamic Group Enabled Resources
+
+Some of what uses Dynamic Groups:
+
+### ADB Resource Principal
+### Select AI
+
+Select AI using GenAI is enabled by using a Dynamic Group and Policy.  For more, read [this article](https://www.ateam-oracle.com/post/using-oci-genai-with-select-ai-and-apex-to-query-data-using-natural-language).  The following is already done for you in the tenancy.
+
+Within our tenancy, the Dynamic Group is called `'default'/'all-adb-instances'`
+
+And then this policy statement within `cloud-engineering-ADB-DG-policy`:
+
+```
+allow dynamic-group 'default'/'all-adb-instances' to use generative-ai-family in compartment cloud-engineering
+```
+
+Select AI is now enabled using and ADB instance in the tenancy.
+
+### OIC Resource Principal

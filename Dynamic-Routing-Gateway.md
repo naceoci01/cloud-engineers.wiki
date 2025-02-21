@@ -21,7 +21,7 @@ Look at the "Get all Route Rules" output, and choose any unused X and Y within t
 
 For example, if you need PHX and IAD, you might choose `11.65.40.0/24` for PHX and `10.65.40.0/24` for IAD if 65 and 40 are free.  Once you create and attach your VCNs to the regional DRG, you can test connectivity after creating Route Rules and Security List / NSG within each VCN.
 
-## Connecting you VCN
+## Connecting your VCN
 
 After creating a VCN, in order to conenct to other VCNs or shared services, you need to attach to the in-region DRG.  There are 4 basic steps, which are the same for any of the shared VCNs (ExaCS, Postgres, MySQL):
 
