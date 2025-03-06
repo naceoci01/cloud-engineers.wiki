@@ -8,6 +8,8 @@ Your account will be based on SSO login, and require you to set up a second fact
 
 **If you are looking for ANY SHARED Service (ExaCS, Data Science, Etc), [CLICK HERE!](#shared-services).**
 
+**If you are looking for help connecting to OCI private resources, [CLICK HERE!](#networking-and-external-access).**
+
 # Onboarding via SSO
 
 The tenancy has an Identity Domain called `cloud-engineering-domain`, in which all users are enabled for login via SSO.  Upon first login, you will be in the correct group, called `cloud-engineering-domain-users`, which gives you limited permission within the tenancy.
@@ -126,6 +128,14 @@ The following shared services exist.  We do this as some resources would be diff
 * Data Science - Compartment is `cloud-engineering-shared / DataScience`.  See [Using Data Science](./Data-Science)
 * Heatwave - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave)
 * Postgres - Compartment is `cloud-engineering-shared / Postgres`.  See [Using Postgres](./Postgres)
-* OpenSearch - TBD - being built
+* OpenSearch - Compartment is `cloud-engineering-shared / OpenSearch`.  See [Using OpenSearch](./OpenSearch)
 
 Where created, these will have policy access granted to engineers to operate within these resources in a limited manner.
+
+# Networking and External Access
+
+Within this tenancy, engineers are encouraged to follow best practices around security and avoid using public subnets unless absolutely necessary.  Also, many of our shared resources are on private subnets only, so accessing them needs to occur via DRG-connected VCNs.  The following 2 links should be helpful:
+
+[Connecting your VCN to the Shared Dynamic Routing Gateway](./Dynamic-Routing-Gateway)
+
+[Accessing your private resources (VMs, DBs) from outside the tenancy (ie, your laptop)](./External-Access)
