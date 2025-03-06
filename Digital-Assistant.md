@@ -1,4 +1,4 @@
-Oracle Digital Assistant (ODA) has been enabled in the shared compartment `cloud-engineering-shared / OAC` ONLY.  Do not attempt to create an ODA instance in your compartment.  These instances do have the nightly shutdown imposed, but can be started as needed by any engineer.
+Oracle Digital Assistant (ODA) has been enabled in the shared compartment `cloud-engineering-shared / ODA` ONLY.  Do not attempt to create an ODA instance in your compartment.  These instances do have the nightly shutdown imposed, but can be started as needed by any engineer.
 
 ## ODA Dynamic Group
 
