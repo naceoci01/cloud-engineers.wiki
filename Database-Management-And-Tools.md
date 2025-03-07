@@ -72,7 +72,7 @@ Password
 
 Enable the database for Basic Monitoring unless you need Full, as there is a cost difference.
 
-## SQL Worksheet
+## SQL Worksheet (ADB Public Access)
 
 The Database Tool / SQL Worksheet is convenient for creating multiple connections to the database, especially as different users.  It can connect to multiple types of database and is conventient for opening SQL Worksheets and launching SQLcL.  You can have conenctions in your compartment to any ADB-S, ADB-D, ExaCS, DBaaS, and even MySQL.
 
@@ -115,3 +115,51 @@ FIPS mode initialized.
 Warning: Permanently added 'host.bastion.us-phoenix-1.oci.oraclecloud.com,138.1.114.141' (ECDSA) to the list of known hosts.                                                                           
 SQL> 
 ```
+
+## SQL Worksheet (Private ADB or DBaaS)
+
+In order to access your private DBaas or ADB instance in your own compartment, you need 2 things, which have been created for the tenancy to share:
+
+1) A DB Tools Private Endpoint (which you cannot create in your compartment due to tenancy limits)
+2) OCI Bastion Service (which you cannot create in your compartment due to tenancy limits)
+
+In order to support this, we have created another shared VCN, which houses both of these.  In order to connect via SQL Tools, you use these in conjunction with your DB Tools Connection and Vault Secret.
+
+### Enablement
+
+Start by creating a secret in the Vault.  Remember to use the shared compartment's Vault and MEK, and then you can place the secret for your database password in your compartment:
+
+![Secret](images/TOOLS-Priv-Vault-Secret.png)
+
+Next, update your DRG-connected VCN's Security List Ingress to allow traffic from the Shared VCN on port 1521 (or correct DB Port):
+
+![Ingress](images/TOOLS-Priv-VCN-Ingress.png)
+
+Next, Update the Shared VCN's DNS Resolver so that it can resolve your named DB Connection.  Permission to change the Shared VCN's Resolver allows all users to add their private view here:
+
+![Resolver](images/TOOLS-Priv-VCN-View-Main.png)
+
+![Resolver View](images/TOOLS-Priv-VCN-View-Add.png)
+
+Now create the SQL Tools connection in YOUR compartment.  Use the Vault Secret you created, and the Private Endpoint from `cloud-engineering-shared`.  
+
+![Conn 1](images/TOOLS-Priv-Conn1.png)
+
+![Conn 2](images/TOOLS-Priv-Conn2.png)
+
+Validate the connection:
+
+![Validate](images/TOOLS-Validate.png)
+
+### SQLcL and Worksheet
+
+SQL Worksheet should work at this point.  In order to use the SQLcL button, select the Bastion in the `cloud-engineering-shared` compartment.
+
+![SQLcL](images/TOOLS-Priv-SQLCL-Launch.png)
+
+![SQLcL View](images/TOOLS-Priv-SQLCL-Shell.png)
+
+In this screen shot, both are working at the same time!
+
+![SQLcl Worksheet](images/TOOLS-Priv-SQLCL-Worksheet.png)
+
