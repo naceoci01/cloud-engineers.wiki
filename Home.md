@@ -1,8 +1,6 @@
 Welcome to the cloud-engineers wiki!
 
-The *NACEOCI01* tenancy is reserved for engineers in Vinay's org.  This is a lab environment, and is not for use with customer data.  To get access, [email](mailto:orasenatdpltintegration01_us@oracle.com) or [#naceoci01_tenancy_collaboration](https://sales-tech-div.slack.com/archives/C01SPKENK1C) the admins and we will create or activate your account.
-
-Your account will be based on SSO login, and require you to set up a second factor.  If this becomes broken for you, we can reset factors by contacting us on slack. You should also read all of this page and look through the other sections in the wiki as you set up your demos.
+The *NACEOCI01* tenancy is reserved for engineers in Jay Heglar's (formerly Vinay) org.  This is a lab environment, and is not for use with customer data.  
 
 **Please read this entire page before proceeding, as there are important details. Additional topics are separated into separate pages.**
 
@@ -10,13 +8,13 @@ Your account will be based on SSO login, and require you to set up a second fact
 
 **If you are looking for help connecting to OCI private resources, [CLICK HERE!](#networking-and-external-access).**
 
-# Onboarding via SSO
+## Onboarding via SSO
 
 The tenancy has an Identity Domain called `cloud-engineering-domain`, in which all users are enabled for login via SSO.  Upon first login, you will be in the correct group, called `cloud-engineering-domain-users`, which gives you limited permission within the tenancy.
 
 **There is (currently) an cron-based script that creates both compartments and quota policies for new users, so you must wait up to an 30 min for your compartment and quota policies to be created.**
 
-# Types of Login
+## Types of Login
 
 SSO Login is required for console access.  Multi-Factor Auth is disabled, as SSO covers this.
 
@@ -24,7 +22,7 @@ API Keys, Auth tokens, and Customer Secret Keys (S3) are also allowed for your u
 
 Email Delivery (SMTP) passwords are also available.
 
-# General Guidelines
+## General Guidelines
 The following general guidelines should be adhered to.  Please read over these prior to creating resources:
 
 1) BYOL Only - For any service offering a BYOL or license-included SKU, *NEVER* choose License-Included.  The functionality is the same, so chooe BYOL for the lower price.
@@ -36,7 +34,7 @@ The following general guidelines should be adhered to.  Please read over these p
 8) Dynamic Groups - These can be created as needed, but only within the `cloud-engineering-domain`.  If Dynamic Groups are not in use, they may be deleted.
 9) Quotas - We have compartment quotas implemented per engineer compartment.  These are automatically allocated when you compartment is created.  More on quotas [here](#compartments-and-quota). 
 
-# Regions and CIDR Ranges
+## Regions and CIDR Ranges
 
 In order to allow Dynamic Routing Gateway and connections to ExaCS and between regions, we are asking that engineers use /24 for any VCN you create.  DO NOT use a /16 default size or default CIDR range for your VCN.  The following are required if you plan to conenct to the DRG:
 
@@ -45,7 +43,7 @@ In order to allow Dynamic Routing Gateway and connections to ExaCS and between r
 | Phoenix | PHX  |    11.X.Y.0/24    |
 | Ashburn | IAD  |    10.X.Y.0/24    |
 | Mumbai  | BOM  |    12.X.Y.0/24    |
-| Chicago | ORD  | (genai endpoints) |
+| Chicago | ORD  |    13.X.Y.0/24    |
 
 ## Choosing a CIDR
 
@@ -58,7 +56,7 @@ And then click "Get all Route Rules" - scroll through and choose an appropriate 
 
 If you need more resources than what is allotted within a single region, please reach out to the Slack Channel and we will work with you.  
 
-# Compartments and Quota
+## Compartments and Quota
 
 Each engineer will use a compartment under `root / cloud-engineering`.  Each compartment will be named as your email without @oracle.com.  Put your resources there.  Each compartment will be granted a resource quota and will be limited in the types of resources to create.
 
@@ -75,7 +73,7 @@ The quotas may change over time, but here is a summary of what to expect, per en
 - 100GB of NoSQL tables
 - (1) FSS Mount and (1) Filesystem
 
-# Engineer Services Available
+## Engineer Services Available
 
 Generally, this tenancy supports many of the core OCI services within engineer compartments, but feel free to ask on the channel if there are questions.  Please create resources only in your compartment.  All Engineer resources are located under the cloud-engineering compartment.
  
@@ -113,29 +111,36 @@ Generally, this tenancy supports many of the core OCI services within engineer c
 
 ** We do not support creating GenAI clusters, as they are in high demand, and not allocated to our tenancy.
 
-# Shared Services
+## Shared Services
 
 The following shared services exist.  We do this as some resources would be difficult to maintain in different compartments, or if it is a limited resource:
 
 **NOTE - These are in PHX region unless noted otherwise.**
 
-* ExaCS and Autonomous Dedicated - Compartment in `root / cloud-engineering-shared / ExaCS`.  See [ExaCS and ADB-D](./ExaCS-or-ADB-Dedicated.md) and [ADB-D External Access](./External-Access-To-ADB-Dedicated.md)
-* Vault - these are located in each region (Ashburn, Phoenix, Mumbai) in `root / cloud-engineering-shared`.  See [Shared Vault](./Shared-Vault)
-* Oracle Integration Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OIC`.  See [Integration Cloud](./Oracle-Integration) for Visual Builder, Process, and File Serveer details.
-* Oracle Analytics Cloud (OIC) - Single shared instance in PHX within `root / cloud-engineering-shared / OAC`.  See [Analytics Cloud](./Oracle-Analytics-Cloud)
-* Visual Builder Studio - Tenancy root PHX - see [Studio](./Visual-Builder)
-* Oracle Digital Assistant - Compartment is `cloud-engineering-shared / ODA`.  See [Digital Assistant](./Digital-Assistant)
-* Data Science - Compartment is `cloud-engineering-shared / DataScience`.  See [Using Data Science](./Data-Science)
-* Heatwave - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave)
-* Postgres - Compartment is `cloud-engineering-shared / Postgres`.  See [Using Postgres](./Postgres)
-* OpenSearch - Compartment is `cloud-engineering-shared / OpenSearch`.  See [Using OpenSearch](./OpenSearch)
+* **ExaCS and Autonomous Dedicated** - Compartment in `root / cloud-engineering-shared / ExaCS`.  See [ExaCS and ADB-D](./ExaCS-or-ADB-Dedicated.md) and [ADB-D External Access](./External-Access-To-ADB-Dedicated.md)
+* **OCI Vault** - these are located in each region (Ashburn, Phoenix, Mumbai) in compartment `cloud-engineering-shared`.  See [Shared Vault](./Shared-Vault)
+* **Oracle Integration Cloud (OIC)** - Single shared instance in PHX within compartment `cloud-engineering-shared / OIC`.  See [Integration Cloud](./Oracle-Integration) for Visual Builder, Process, and File Serveer details.
+* **Oracle Analytics Cloud (OIC)** - Single shared instance in PHX within compartment `cloud-engineering-shared / OAC`.  See [Analytics Cloud](./Oracle-Analytics-Cloud)
+* **GoldenGate** - Shared GoldenGate Deployments for Oracle, MySQL, Data Transforms, and Streaming Analytics all within compartment `cloud-engineering-shared / GoldenGate`.  See [GoldenGate](./GoldenGate)
+* **Visual Builder Studio** - Tenancy root PHX - see [Studio](./Visual-Builder)
+* **Oracle Digital Assistant** - Compartment `cloud-engineering-shared / ODA`.  See [Digital Assistant](./Digital-Assistant)
+* **Data Science** - Compartment is `cloud-engineering-shared / DataScience`.  See [Using Data Science](./Data-Science)
+* **MySQL / Heatwave** - Compartment is `cloud-engineering-shared / MySQL`.  See [Using MySQL](./Heatwave)
+* **Postgres** - Compartment is `cloud-engineering-shared / Postgres`.  See [Using Postgres](./Postgres)
+* **OpenSearch** - Compartment is `cloud-engineering-shared / OpenSearch`.  See [Using OpenSearch](./OpenSearch)
 
-Where created, these will have policy access granted to engineers to operate within these resources in a limited manner.
+Where created, these will have policy access granted to engineers to operate within these resources in a limited manner. 
 
-# Networking and External Access
+## Networking and External Access
 
 Within this tenancy, engineers are encouraged to follow best practices around security and avoid using public subnets unless absolutely necessary.  Also, many of our shared resources are on private subnets only, so accessing them needs to occur via DRG-connected VCNs.  The following 2 links should be helpful:
 
 [Connecting your VCN to the Shared Dynamic Routing Gateway](./Dynamic-Routing-Gateway)
 
 [Accessing your private resources (VMs, DBs) from outside the tenancy (ie, your laptop)](./External-Access)
+
+## Audit and Logging
+
+OCI Audit has been enabled for Logging Analytics for each region.  See [Logging Analytics](./Logging-Analytics) for more details and examples.  
+
+Audit data can also be queried directly via OCI Logging -> Audit

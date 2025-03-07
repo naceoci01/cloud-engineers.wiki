@@ -6,12 +6,21 @@ For security reasons, it is not recommended to run any sensitive workload, such 
 
 Depending on the use case, there are multiple methods to try.  Some common use cases:
 
+- SSH directly to your private VM instance from your desktop
 - Connecting a desktop-based SQL tool (VSCode or SQLDev) to a private DB in your compartment or on ExaCS
 - Connecting to ADB Tools when ADB is on a Private Subnet
 - Using your local browser to hit a web console from a product installed on a private VM.
 - Running code from your local computer that needs to connect to a database in OCI
 
 The following sections cover the various methods we have at our disposal.
+
+[Cloud Shell](#cloud-shell-with-private-networking)
+
+[Jump Host](#jump-host-vm) 
+
+[OCI Bastion](#oci-bastion-service) 
+
+[ADB-D Load Balancer](#external-access-to-apex-or-sqldevweb-on-adb-dedicated)
 
 ## Cloud Shell with Private Networking
 
