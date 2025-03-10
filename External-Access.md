@@ -231,4 +231,6 @@ agregory@agregory-mac ~ % ssh -N -L 3389:ag-win22.sub12062013381.agregoryvcn.ora
 <hang>
 ```
 
-Finally, open your client application (could be Windows App, SQL Developer, VSCode, etc) and connect to localhost:port.  For Windows App, this simply 
+Finally, open your client application (could be Windows App, SQL Developer, VSCode, etc) and connect to localhost:port.  Its the same as above:
+
+![Shared Bastion Session](images/SharedBastion-Win32Conn.png)
