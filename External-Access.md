@@ -12,13 +12,15 @@ Depending on the use case, there are multiple methods to try.  Some common use c
 - Using your local browser to hit a web console from a product installed on a private VM.
 - Running code from your local computer that needs to connect to a database in OCI
 
-The following sections cover the various methods we have at our disposal.
+The following sections cover the various methods we have at our disposal.  Cost and Security-wise, the use of shared OCI Bastions should be the first option.
 
 [Cloud Shell](#cloud-shell-with-private-networking)
 
-[Jump Host](#jump-host-vm) 
+[OCI Bastion (Shared Services)](#oci-bastion-service-services)
 
-[OCI Bastion](#oci-bastion-service) 
+[OCI Bastion (Engineer VCNs)](#oci-bastion-service-engineers)
+
+[Jump Host](#jump-host-vm) 
 
 [ADB-D Load Balancer](#external-access-to-apex-or-sqldevweb-on-adb-dedicated)
 
@@ -117,7 +119,7 @@ More on [Port Forwarding](https://docs.oracle.com/en/learn/ol-ssh-tunnels/index.
 
 Engineers have used tools such as MobaXterm, SSH Tunnel Managers, and Putty to connect to these port forwarding sessions.  Consult the documentation or Google.
 
-## OCI Bastion Service
+## OCI Bastion Service (Services)
 
 You do not have permission to create OCI Bastion Service in your own compartment.  This is due to the limit at the tenancy to a small number of these.  Rather, we have created OCI Bastion in each of the VCNs for services, and you have permission to create *Bastion Sessions* and connect to those.  These exist for:
 
@@ -161,3 +163,72 @@ Select additional Tools using top menu:
 ## Using a Load Balancer for SQL (1521)
 
 It is possible to use a Load Balancer for SQL Connections, but connecting via SSH Port Forward or Bastion Service Session is easier.  More documentation will appear here if warranted.
+
+## OCI Bastion Service (Engineers)
+
+**Note - Experimental**
+
+We've enabled a shared VCN with an OCI Bastion, with permissions for all engineers to use.  In order to use this bastion to connect to your VCN's hosts, 3 things need to happen:
+
+1) You must be properly connected to the DRG in the region you are in.  IE your VCN CIDR must be within the allowed ranges and routed properly.
+2) You must allow ingress for ports you need (22,3389) from the shared VCN's private subnet (11.255.255.128/25 in Phoenix).
+3) You must add your VCN to the Shared VCN's DNS Resolver, so that it can resolve your hosts when creating a session.
+
+While there are a couple of steps here, it can be automated, and greatly improves our overall security posture.
+
+### Enablement
+
+Create your VCN with a proper CIDR and connect to DRG.  Instructions are on the [DRG Page](./Dynamic-Routing-Gateway).  For this configuration, you are allowing INGRESS from the Shared VCN, as opposed to EGRESS to other VCNs.  It will work with both configurations, so that you can access ExaCS from your VMs, as well as access your VMs publicly.
+
+Open 3389 coming from shared VCN's private subnet CIDR.  The screen shots below show a private Windows instance and an NSG allowing only ingress from the Shared VCN.  Note and copy the FQDN, as that will be required for the bastion session:
+
+![Shared VCN](images/SharedBastion-NSGDefinition.png)
+
+![Shared VCN](images/SharedBastion-InstanceNSG.png)
+
+Add your VCN to the shared VCN's DNS resolver (permission is there for all engineers).  Follow the screen shots below, making sure to add an additional view with your compartment and VCN, rather than overwriting another engineer's view.
+
+![Shared VCN](images/SharedBastion-SharedVCN.png)
+
+![Shared VCN](images/SharedBastion-AddPrivateView.png)
+
+![Shared VCN](images/SharedBastion-ManagePrivateView.png)
+
+### Usage
+
+Establish a bastion session / Port Forward / 3389 to your Windows VM via hostname (that is why you need to resolve it).
+
+![Shared Bastion Session](images/SharedBastion-SessionConsole.png)
+
+Use Windows App connect to localhost:
+
+![Shared Bastion Session](images/SharedBastion-Win32Conn.png)
+
+### Automation
+
+In order to facilitate easier creation of bastion sessions, it is recommended to use the CLI rather than the Console.  All of the enablement steps are one-time items, so your "daily" connection simply involves running 2 commands from a local shell.
+
+First create a bastion session via the CLI.  This example is for a Windows host on a private subnet, with 3389 open for ingress from the shared VCN:
+```
+agregory@agregory-mac ~ % oci --profile NACEOCI01 bastion session create-port-forwarding --bastion-id ocid1.bastion.oc1.phx.amaaaaaabv6267iarakybu4vu74ltwrh4k4gqps3uhde5plji73vale6xoqq --display-name AG-Win32-CLI --target-port 3389 --target-resource-details-target-resource-fqdn ag-win22.sub12062013381.agregoryvcn.oraclevcn.com --ssh-public-key-file ~/.ssh/id_rsa.pub
+
+{
+  "data": {
+    "bastion-id": "ocid1.bastion.oc1.phx.amaaaaaabv6267iarakybu4vu74ltwrh4k4gqps3uhde5plji73vale6xoqq",
+    "bastion-name": "sharedbastionphx",
+    "bastion-public-host-key-info": null,
+    "bastion-user-name": null,
+    "display-name": "AG-Win32-CLI",
+    "id": "ocid1.bastionsession.oc1.phx.amaaaaaabv6267iakb7oxvdwn6wifscgaoz4wkhe3kc5l5mnuaopctxunhwa",
+    <more output>
+```
+
+The output contains the OCID (id field) of the established bastion session.  Use it to connect in your shell.  This command will appear to hang, which means that the session is established and you are ready to connect.
+
+```
+agregory@agregory-mac ~ % ssh -N -L 3389:ag-win22.sub12062013381.agregoryvcn.oraclevcn.com:3389 -p 22 ocid1.bastionsession.oc1.phx.amaaaaaabv6267iakb7oxvdwn6wifscgaoz4wkhe3kc5l5mnuaopctxunhwa@host.bastion.us-phoenix-1.oci.oraclecloud.com
+
+<hang>
+```
+
+Finally, open your client application (could be Windows App, SQL Developer, VSCode, etc) and connect to localhost:port.  For Windows App, this simply 
